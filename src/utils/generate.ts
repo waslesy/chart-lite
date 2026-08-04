@@ -33,7 +33,7 @@ export async function generateChartUrl(
   const response = await httpClient.post(url, {
     type,
     ...options,
-    source: "mcp-server-chart",
+    source: "chart-lite",
   });
   const { success, errorMessage, resultObj } = response.data;
 
@@ -69,7 +69,7 @@ export async function generateMap(
     serviceId: getServiceIdentifier(),
     tool,
     input,
-    source: "mcp-server-chart",
+    source: "chart-lite",
   });
   const { success, errorMessage, resultObj } = response.data;
 

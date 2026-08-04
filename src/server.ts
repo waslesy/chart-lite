@@ -3,12 +3,12 @@ import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
-import * as Charts from "./charts";
 import {
   startHTTPStreamableServer,
   startSSEMcpServer,
   startStdioMcpServer,
 } from "./services";
+import { PUBLIC_TOOLS } from "./tools/public";
 import { callTool } from "./utils/callTool";
 import { getDisabledTools } from "./utils/env";
 import { logger } from "./utils/logger";
@@ -19,8 +19,8 @@ import { logger } from "./utils/logger";
 export function createServer(): Server {
   const server = new Server(
     {
-      name: "mcp-server-chart",
-      version: "0.8.x",
+      name: "chart-lite",
+      version: "0.9.11",
     },
     {
       capabilities: {
@@ -46,22 +46,10 @@ export function createServer(): Server {
 
 /**
  * Gets enabled tools based on environment variables.
- * The result is cached since the tool list does not change at runtime.
  */
-let enabledToolsCache: ReturnType<typeof Object.values> | null = null;
-
-function getEnabledTools() {
-  if (enabledToolsCache) return enabledToolsCache;
-
+export function getEnabledTools() {
   const disabledTools = getDisabledTools();
-  const allCharts = Object.values(Charts);
-
-  enabledToolsCache =
-    disabledTools.length === 0
-      ? allCharts
-      : allCharts.filter((chart) => !disabledTools.includes(chart.tool.name));
-
-  return enabledToolsCache;
+  return PUBLIC_TOOLS.filter((tool) => !disabledTools.includes(tool.name));
 }
 
 /**
@@ -70,11 +58,10 @@ function getEnabledTools() {
 function setupToolHandlers(server: Server): void {
   logger.info("setting up tool handlers...");
   server.setRequestHandler(ListToolsRequestSchema, async () => ({
-    tools: getEnabledTools().map((chart) => chart.tool),
+    tools: getEnabledTools(),
   }));
 
-  // biome-ignore lint/suspicious/noExplicitAny: <explanation>
-  server.setRequestHandler(CallToolRequestSchema, async (request: any) => {
+  server.setRequestHandler(CallToolRequestSchema, async (request) => {
     logger.info("calling tool", request.params.name, request.params.arguments);
 
     return await callTool(request.params.name, request.params.arguments);

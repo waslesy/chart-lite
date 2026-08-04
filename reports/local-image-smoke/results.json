@@ -1,0 +1,1807 @@
+{
+  "generated_at": "2026-08-04T14:05:48.474Z",
+  "total": 40,
+  "succeeded": 40,
+  "failed": 0,
+  "by_tool": {
+    "visualize_map": {
+      "total": 9,
+      "succeeded": 9,
+      "failed": 0
+    },
+    "plot_math": {
+      "total": 7,
+      "succeeded": 7,
+      "failed": 0
+    },
+    "visualize_data": {
+      "total": 17,
+      "succeeded": 17,
+      "failed": 0
+    },
+    "visualize_structure": {
+      "total": 7,
+      "succeeded": 7,
+      "failed": 0
+    }
+  },
+  "failure_categories": {},
+  "results": [
+    {
+      "tool": "visualize_map",
+      "type": "district",
+      "region": "overseas",
+      "input_summary": "{\"type\":\"district\",\"region\":\"overseas\",\"data\":{\"country\":\"FRA\",\"admin_level\":\"ADM0\",\"values\":[{\"code\":\"FRA\",\"value\":1}]}}",
+      "remote": false,
+      "success": true,
+      "warnings": [],
+      "elapsed_ms": 18,
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/visualize-map-overseas-fra-adm0.svg",
+      "format": "svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 3083,
+      "width": 900,
+      "height": 560,
+      "spec": {
+        "type": "overseas-district-map",
+        "region": "overseas",
+        "data": {
+          "country": "FRA",
+          "admin_level": "ADM0",
+          "values": [
+            {
+              "code": "FRA",
+              "name": "France",
+              "value": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "visualize_map",
+      "type": "district",
+      "region": "overseas",
+      "input_summary": "{\"type\":\"district\",\"region\":\"overseas\",\"data\":{\"country\":\"JPN\",\"admin_level\":\"ADM1\",\"values\":[{\"code\":\"JP-13\",\"value\":100}]}}",
+      "remote": false,
+      "success": true,
+      "warnings": [
+        "46 ADM1 regions have no supplied value"
+      ],
+      "elapsed_ms": 42,
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/visualize-map-overseas-jpn-adm1.svg",
+      "format": "svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 418880,
+      "width": 900,
+      "height": 560,
+      "spec": {
+        "type": "overseas-district-map",
+        "region": "overseas",
+        "data": {
+          "country": "JPN",
+          "admin_level": "ADM1",
+          "values": [
+            {
+              "code": "JP-13",
+              "name": "Tokyo",
+              "value": 100
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "visualize_map",
+      "type": "district",
+      "region": "overseas",
+      "input_summary": "{\"type\":\"district\",\"region\":\"overseas\",\"data\":{\"country\":\"JPN\",\"admin_level\":\"ADM2\",\"values\":[{\"code\":\"22064153B77932337401071\",\"value\":12}]}}",
+      "remote": false,
+      "success": true,
+      "warnings": [
+        "1717 ADM2 regions have no supplied value"
+      ],
+      "elapsed_ms": 243,
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/visualize-map-overseas-jpn-adm2.svg",
+      "format": "svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 2944380,
+      "width": 900,
+      "height": 560,
+      "spec": {
+        "type": "overseas-district-map",
+        "region": "overseas",
+        "data": {
+          "country": "JPN",
+          "admin_level": "ADM2",
+          "values": [
+            {
+              "code": "22064153B77932337401071",
+              "name": "Ine",
+              "value": 12
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "visualize_map",
+      "type": "pin",
+      "region": "overseas",
+      "input_summary": "{\"type\":\"pin\",\"region\":\"overseas\",\"data\":[{\"name\":\"Tokyo Tower\",\"longitude\":139.7454,\"latitude\":35.6586}]}",
+      "remote": false,
+      "success": true,
+      "warnings": [],
+      "elapsed_ms": 20,
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/visualize-map-overseas-pin.svg",
+      "format": "svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 409086,
+      "width": 900,
+      "height": 560,
+      "spec": {
+        "type": "overseas-pin-map",
+        "region": "overseas",
+        "data": [
+          [
+            {
+              "name": "Tokyo Tower",
+              "longitude": 139.7454,
+              "latitude": 35.6586
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "tool": "visualize_map",
+      "type": "path",
+      "region": "overseas",
+      "input_summary": "{\"type\":\"path\",\"region\":\"overseas\",\"data\":[[{\"name\":\"Tokyo Station\",\"longitude\":139.7671,\"latitude\":35.6812},{\"name\":\"Tokyo Tower\",\"longitude\":139.7454,\"latitude\":35.6586}]]}",
+      "remote": false,
+      "success": true,
+      "warnings": [],
+      "elapsed_ms": 17,
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/visualize-map-overseas-path.svg",
+      "format": "svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 409136,
+      "width": 900,
+      "height": 560,
+      "spec": {
+        "type": "overseas-path-map",
+        "region": "overseas",
+        "data": [
+          [
+            {
+              "name": "Tokyo Station",
+              "longitude": 139.7671,
+              "latitude": 35.6812
+            },
+            {
+              "name": "Tokyo Tower",
+              "longitude": 139.7454,
+              "latitude": 35.6586
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "tool": "visualize_map",
+      "type": "path",
+      "region": "overseas",
+      "input_summary": "{\"type\":\"path\",\"region\":\"overseas\",\"data\":[[{\"longitude\":179,\"latitude\":10},{\"longitude\":-179,\"latitude\":11},{\"longitude\":-178,\"latitude\":12}]]}",
+      "remote": false,
+      "success": true,
+      "warnings": [],
+      "elapsed_ms": 15,
+      "visual_checks": [
+        "dateline route is segmented"
+      ],
+      "output_file": "reports/local-image-smoke/images/visualize-map-overseas-dateline-path.svg",
+      "format": "svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 405974,
+      "width": 900,
+      "height": 560,
+      "spec": {
+        "type": "overseas-path-map",
+        "region": "overseas",
+        "data": [
+          [
+            {
+              "longitude": 179,
+              "latitude": 10
+            },
+            {
+              "longitude": -179,
+              "latitude": 11
+            },
+            {
+              "longitude": -178,
+              "latitude": 12
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "tool": "plot_math",
+      "mode": "explicit",
+      "input_summary": "{\"mode\":\"explicit\",\"expressions\":[\"y=x^2\"],\"domain\":{\"x\":[-3,3]}}",
+      "remote": false,
+      "success": true,
+      "warnings": [],
+      "elapsed_ms": 3,
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/plot-math-explicit-quadratic.svg",
+      "format": "svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 6448,
+      "width": 720,
+      "height": 720,
+      "spec": {
+        "type": "math-plot",
+        "mode": "explicit",
+        "expressions": [
+          "y=x^2"
+        ],
+        "domain": {
+          "x": [
+            -3,
+            3
+          ]
+        },
+        "bounds": {
+          "x": [
+            -5.236162547576122,
+            5.236162547576122
+          ],
+          "y": [
+            -0.7189453125,
+            9.719921875
+          ]
+        }
+      }
+    },
+    {
+      "tool": "plot_math",
+      "mode": "explicit",
+      "input_summary": "{\"mode\":\"explicit\",\"expressions\":[\"y=1/x\"],\"domain\":{\"x\":[-5,5]},\"range\":{\"y\":[-5,5]}}",
+      "remote": false,
+      "success": true,
+      "warnings": [],
+      "elapsed_ms": 4,
+      "visual_checks": [
+        "multiple curve segments around discontinuities"
+      ],
+      "output_file": "reports/local-image-smoke/images/plot-math-explicit-reciprocal.svg",
+      "format": "svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 17293,
+      "width": 720,
+      "height": 720,
+      "spec": {
+        "type": "math-plot",
+        "mode": "explicit",
+        "expressions": [
+          "y=1/x"
+        ],
+        "domain": {
+          "x": [
+            -5,
+            5
+          ]
+        },
+        "range": {
+          "y": [
+            -5,
+            5
+          ]
+        },
+        "bounds": {
+          "x": [
+            -5.0160256410256405,
+            5.0160256410256405
+          ],
+          "y": [
+            -5,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "tool": "plot_math",
+      "mode": "explicit",
+      "input_summary": "{\"mode\":\"explicit\",\"expressions\":[\"y=tan(x)\"],\"domain\":{\"x\":[-4.39822971502571,4.39822971502571]},\"range\":{\"y\":[-8,8]}}",
+      "remote": false,
+      "success": true,
+      "warnings": [],
+      "elapsed_ms": 4,
+      "visual_checks": [
+        "multiple curve segments around discontinuities"
+      ],
+      "output_file": "reports/local-image-smoke/images/plot-math-explicit-tangent.svg",
+      "format": "svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 31041,
+      "width": 720,
+      "height": 720,
+      "spec": {
+        "type": "math-plot",
+        "mode": "explicit",
+        "expressions": [
+          "y=tan(x)"
+        ],
+        "domain": {
+          "x": [
+            -4.39822971502571,
+            4.39822971502571
+          ]
+        },
+        "range": {
+          "y": [
+            -8,
+            8
+          ]
+        },
+        "bounds": {
+          "x": [
+            -8.025641025641026,
+            8.025641025641026
+          ],
+          "y": [
+            -8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "tool": "plot_math",
+      "mode": "parametric",
+      "input_summary": "{\"mode\":\"parametric\",\"expressions\":[\"x=cos(t); y=sin(t)\"],\"domain\":{\"t\":[0,\"2*pi\"]}}",
+      "remote": false,
+      "success": true,
+      "warnings": [],
+      "elapsed_ms": 2,
+      "visual_checks": [
+        "parametric circle SVG generated with equal numeric plot scale"
+      ],
+      "output_file": "reports/local-image-smoke/images/plot-math-parametric-circle.svg",
+      "format": "svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 5277,
+      "width": 720,
+      "height": 720,
+      "spec": {
+        "type": "math-plot",
+        "mode": "parametric",
+        "expressions": [
+          "x=cos(t); y=sin(t)"
+        ],
+        "domain": {
+          "t": [
+            0,
+            "2*pi"
+          ]
+        },
+        "bounds": {
+          "x": [
+            -1.1637179487179488,
+            1.1637179487179488
+          ],
+          "y": [
+            -1.16,
+            1.16
+          ]
+        }
+      }
+    },
+    {
+      "tool": "plot_math",
+      "mode": "polar",
+      "input_summary": "{\"mode\":\"polar\",\"expressions\":[\"r=1+0.5*cos(5*theta)\"],\"domain\":{\"theta\":[0,\"2*pi\"]}}",
+      "remote": false,
+      "success": true,
+      "warnings": [],
+      "elapsed_ms": 2,
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/plot-math-polar-rose.svg",
+      "format": "svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 9396,
+      "width": 720,
+      "height": 720,
+      "spec": {
+        "type": "math-plot",
+        "mode": "polar",
+        "expressions": [
+          "r=1+0.5*cos(5*theta)"
+        ],
+        "domain": {
+          "theta": [
+            0,
+            "2*pi"
+          ]
+        },
+        "bounds": {
+          "x": [
+            -1.5380309094852933,
+            1.7907406099493333
+          ],
+          "y": [
+            -1.6568672917212277,
+            1.6612691749356525
+          ]
+        }
+      }
+    },
+    {
+      "tool": "plot_math",
+      "mode": "implicit",
+      "input_summary": "{\"mode\":\"implicit\",\"expressions\":[\"x^2+y^2=25\"],\"domain\":{\"x\":[-6,6],\"y\":[-6,6]}}",
+      "remote": false,
+      "success": true,
+      "warnings": [],
+      "elapsed_ms": 13,
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/plot-math-implicit-circle.svg",
+      "format": "svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 26539,
+      "width": 720,
+      "height": 720,
+      "spec": {
+        "type": "math-plot",
+        "mode": "implicit",
+        "expressions": [
+          "x^2+y^2=25"
+        ],
+        "domain": {
+          "x": [
+            -6,
+            6
+          ],
+          "y": [
+            -6,
+            6
+          ]
+        },
+        "bounds": {
+          "x": [
+            -6.019230769230769,
+            6.019230769230769
+          ],
+          "y": [
+            -6,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "tool": "plot_math",
+      "mode": "explicit",
+      "input_summary": "{\"mode\":\"explicit\",\"expressions\":[\"y=x^2\",\"y=2*x-1\"],\"domain\":{\"x\":[-3,3]}}",
+      "remote": false,
+      "success": true,
+      "warnings": [],
+      "elapsed_ms": 2,
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/plot-math-explicit-multiple.svg",
+      "format": "svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 7969,
+      "width": 720,
+      "height": 720,
+      "spec": {
+        "type": "math-plot",
+        "mode": "explicit",
+        "expressions": [
+          "y=x^2",
+          "y=2*x-1"
+        ],
+        "domain": {
+          "x": [
+            -3,
+            3
+          ]
+        },
+        "bounds": {
+          "x": [
+            -9.164278846153845,
+            9.164278846153845
+          ],
+          "y": [
+            -8.01,
+            10.26
+          ]
+        }
+      }
+    },
+    {
+      "tool": "visualize_data",
+      "type": "area",
+      "input_summary": "{\"type\":\"area\",\"data\":[{\"category\":\"A\",\"value\":12,\"series\":\"North\"},{\"category\":\"B\",\"value\":18,\"series\":\"North\"},{\"category\":\"C\",\"value\":9,\"series\":\"North\"},{\"category\":\"A\",\"value\":8,\"series\":\"South\"},{\"category\":\"B\",\"value\":13,\"series\":\"South\"},{\"category\":\"C\",\"value\":15,\"series\":\"South\"}]}",
+      "remote": true,
+      "success": true,
+      "warnings": [
+        "declared MIME image/jpeg, detected image/png"
+      ],
+      "elapsed_ms": 7542,
+      "declared_mime_type": "image/jpeg",
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/visualize_data-area.png",
+      "format": "png",
+      "mime_type": "image/png",
+      "bytes": 62349,
+      "width": 1800,
+      "height": 1200,
+      "spec": {
+        "type": "area",
+        "data": [
+          {
+            "time": "A",
+            "value": 12,
+            "group": "North"
+          },
+          {
+            "time": "B",
+            "value": 18,
+            "group": "North"
+          },
+          {
+            "time": "C",
+            "value": 9,
+            "group": "North"
+          },
+          {
+            "time": "A",
+            "value": 8,
+            "group": "South"
+          },
+          {
+            "time": "B",
+            "value": 13,
+            "group": "South"
+          },
+          {
+            "time": "C",
+            "value": 15,
+            "group": "South"
+          }
+        ],
+        "stack": false,
+        "theme": "default",
+        "width": 600,
+        "height": 400,
+        "title": "",
+        "axisXTitle": "",
+        "axisYTitle": ""
+      }
+    },
+    {
+      "tool": "visualize_data",
+      "type": "bar",
+      "input_summary": "{\"type\":\"bar\",\"data\":[{\"category\":\"A\",\"value\":12,\"series\":\"North\"},{\"category\":\"B\",\"value\":18,\"series\":\"North\"},{\"category\":\"C\",\"value\":9,\"series\":\"North\"},{\"category\":\"A\",\"value\":8,\"series\":\"South\"},{\"category\":\"B\",\"value\":13,\"series\":\"South\"},{\"category\":\"C\",\"value\":15,\"series\":\"South\"}]}",
+      "remote": true,
+      "success": true,
+      "warnings": [
+        "declared image/jpeg, detected image/png"
+      ],
+      "elapsed_ms": 2184,
+      "output_file": "reports/local-image-smoke/images/visualize_data-bar.png",
+      "format": "png",
+      "mime_type": "image/png",
+      "declared_mime_type": "image/jpeg",
+      "bytes": 38979,
+      "width": 1800,
+      "height": 1200,
+      "spec": {
+        "type": "bar",
+        "data": [
+          {
+            "category": "A",
+            "value": 12,
+            "group": "North"
+          },
+          {
+            "category": "B",
+            "value": 18,
+            "group": "North"
+          },
+          {
+            "category": "C",
+            "value": 9,
+            "group": "North"
+          },
+          {
+            "category": "A",
+            "value": 8,
+            "group": "South"
+          },
+          {
+            "category": "B",
+            "value": 13,
+            "group": "South"
+          },
+          {
+            "category": "C",
+            "value": 15,
+            "group": "South"
+          }
+        ],
+        "group": false,
+        "stack": true,
+        "theme": "default",
+        "width": 600,
+        "height": 400,
+        "title": "",
+        "axisXTitle": "",
+        "axisYTitle": ""
+      },
+      "visual_checks": []
+    },
+    {
+      "tool": "visualize_data",
+      "type": "column",
+      "input_summary": "{\"type\":\"column\",\"data\":[{\"category\":\"A\",\"value\":12,\"series\":\"North\"},{\"category\":\"B\",\"value\":18,\"series\":\"North\"},{\"category\":\"C\",\"value\":9,\"series\":\"North\"},{\"category\":\"A\",\"value\":8,\"series\":\"South\"},{\"category\":\"B\",\"value\":13,\"series\":\"South\"},{\"category\":\"C\",\"value\":15,\"series\":\"South\"}]}",
+      "remote": true,
+      "success": true,
+      "warnings": [
+        "declared image/jpeg, detected image/png"
+      ],
+      "elapsed_ms": 937,
+      "output_file": "reports/local-image-smoke/images/visualize_data-column.png",
+      "format": "png",
+      "mime_type": "image/png",
+      "declared_mime_type": "image/jpeg",
+      "bytes": 32824,
+      "width": 1800,
+      "height": 1200,
+      "spec": {
+        "type": "column",
+        "data": [
+          {
+            "category": "A",
+            "value": 12,
+            "group": "North"
+          },
+          {
+            "category": "B",
+            "value": 18,
+            "group": "North"
+          },
+          {
+            "category": "C",
+            "value": 9,
+            "group": "North"
+          },
+          {
+            "category": "A",
+            "value": 8,
+            "group": "South"
+          },
+          {
+            "category": "B",
+            "value": 13,
+            "group": "South"
+          },
+          {
+            "category": "C",
+            "value": 15,
+            "group": "South"
+          }
+        ],
+        "group": true,
+        "stack": false,
+        "theme": "default",
+        "width": 600,
+        "height": 400,
+        "title": "",
+        "axisXTitle": "",
+        "axisYTitle": ""
+      },
+      "visual_checks": []
+    },
+    {
+      "tool": "visualize_data",
+      "type": "funnel",
+      "input_summary": "{\"type\":\"funnel\",\"data\":[{\"category\":\"A\",\"value\":12,\"series\":\"North\"},{\"category\":\"B\",\"value\":18,\"series\":\"North\"},{\"category\":\"C\",\"value\":9,\"series\":\"North\"},{\"category\":\"A\",\"value\":8,\"series\":\"South\"},{\"category\":\"B\",\"value\":13,\"series\":\"South\"},{\"category\":\"C\",\"value\":15,\"series\":\"South\"}]}",
+      "remote": true,
+      "success": true,
+      "warnings": [
+        "data[0].series is not used by funnel",
+        "data[1].series is not used by funnel",
+        "data[2].series is not used by funnel",
+        "data[3].series is not used by funnel",
+        "data[4].series is not used by funnel",
+        "data[5].series is not used by funnel",
+        "declared MIME image/jpeg, detected image/png"
+      ],
+      "elapsed_ms": 4604,
+      "declared_mime_type": "image/jpeg",
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/visualize_data-funnel.png",
+      "format": "png",
+      "mime_type": "image/png",
+      "bytes": 89783,
+      "width": 1800,
+      "height": 1200,
+      "spec": {
+        "type": "funnel",
+        "data": [
+          {
+            "category": "A",
+            "value": 12
+          },
+          {
+            "category": "B",
+            "value": 18
+          },
+          {
+            "category": "C",
+            "value": 9
+          },
+          {
+            "category": "A",
+            "value": 8
+          },
+          {
+            "category": "B",
+            "value": 13
+          },
+          {
+            "category": "C",
+            "value": 15
+          }
+        ],
+        "theme": "default",
+        "width": 600,
+        "height": 400,
+        "title": ""
+      }
+    },
+    {
+      "tool": "visualize_data",
+      "type": "line",
+      "input_summary": "{\"type\":\"line\",\"data\":[{\"category\":\"A\",\"value\":12,\"series\":\"North\"},{\"category\":\"B\",\"value\":18,\"series\":\"North\"},{\"category\":\"C\",\"value\":9,\"series\":\"North\"},{\"category\":\"A\",\"value\":8,\"series\":\"South\"},{\"category\":\"B\",\"value\":13,\"series\":\"South\"},{\"category\":\"C\",\"value\":15,\"series\":\"South\"}]}",
+      "remote": true,
+      "success": true,
+      "warnings": [
+        "declared MIME image/jpeg, detected image/png"
+      ],
+      "elapsed_ms": 1998,
+      "declared_mime_type": "image/jpeg",
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/visualize_data-line.png",
+      "format": "png",
+      "mime_type": "image/png",
+      "bytes": 85697,
+      "width": 1800,
+      "height": 1200,
+      "spec": {
+        "type": "line",
+        "data": [
+          {
+            "time": "A",
+            "value": 12,
+            "group": "North"
+          },
+          {
+            "time": "B",
+            "value": 18,
+            "group": "North"
+          },
+          {
+            "time": "C",
+            "value": 9,
+            "group": "North"
+          },
+          {
+            "time": "A",
+            "value": 8,
+            "group": "South"
+          },
+          {
+            "time": "B",
+            "value": 13,
+            "group": "South"
+          },
+          {
+            "time": "C",
+            "value": 15,
+            "group": "South"
+          }
+        ],
+        "theme": "default",
+        "width": 600,
+        "height": 400,
+        "title": "",
+        "axisXTitle": "",
+        "axisYTitle": ""
+      }
+    },
+    {
+      "tool": "visualize_data",
+      "type": "pie",
+      "input_summary": "{\"type\":\"pie\",\"data\":[{\"category\":\"A\",\"value\":12,\"series\":\"North\"},{\"category\":\"B\",\"value\":18,\"series\":\"North\"},{\"category\":\"C\",\"value\":9,\"series\":\"North\"},{\"category\":\"A\",\"value\":8,\"series\":\"South\"},{\"category\":\"B\",\"value\":13,\"series\":\"South\"},{\"category\":\"C\",\"value\":15,\"series\":\"South\"}]}",
+      "remote": true,
+      "success": true,
+      "warnings": [
+        "data[0].series is not used by pie",
+        "data[1].series is not used by pie",
+        "data[2].series is not used by pie",
+        "data[3].series is not used by pie",
+        "data[4].series is not used by pie",
+        "data[5].series is not used by pie",
+        "declared MIME image/jpeg, detected image/png"
+      ],
+      "elapsed_ms": 5566,
+      "declared_mime_type": "image/jpeg",
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/visualize_data-pie.png",
+      "format": "png",
+      "mime_type": "image/png",
+      "bytes": 86652,
+      "width": 1800,
+      "height": 1200,
+      "spec": {
+        "type": "pie",
+        "data": [
+          {
+            "category": "A",
+            "value": 12
+          },
+          {
+            "category": "B",
+            "value": 18
+          },
+          {
+            "category": "C",
+            "value": 9
+          },
+          {
+            "category": "A",
+            "value": 8
+          },
+          {
+            "category": "B",
+            "value": 13
+          },
+          {
+            "category": "C",
+            "value": 15
+          }
+        ],
+        "innerRadius": 0,
+        "theme": "default",
+        "width": 600,
+        "height": 400,
+        "title": ""
+      }
+    },
+    {
+      "tool": "visualize_data",
+      "type": "radar",
+      "input_summary": "{\"type\":\"radar\",\"data\":[{\"category\":\"A\",\"value\":12,\"series\":\"North\"},{\"category\":\"B\",\"value\":18,\"series\":\"North\"},{\"category\":\"C\",\"value\":9,\"series\":\"North\"},{\"category\":\"A\",\"value\":8,\"series\":\"South\"},{\"category\":\"B\",\"value\":13,\"series\":\"South\"},{\"category\":\"C\",\"value\":15,\"series\":\"South\"}]}",
+      "remote": true,
+      "success": true,
+      "warnings": [
+        "declared MIME image/jpeg, detected image/png"
+      ],
+      "elapsed_ms": 4150,
+      "declared_mime_type": "image/jpeg",
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/visualize_data-radar.png",
+      "format": "png",
+      "mime_type": "image/png",
+      "bytes": 127483,
+      "width": 1800,
+      "height": 1200,
+      "spec": {
+        "type": "radar",
+        "data": [
+          {
+            "name": "A",
+            "value": 12,
+            "group": "North"
+          },
+          {
+            "name": "B",
+            "value": 18,
+            "group": "North"
+          },
+          {
+            "name": "C",
+            "value": 9,
+            "group": "North"
+          },
+          {
+            "name": "A",
+            "value": 8,
+            "group": "South"
+          },
+          {
+            "name": "B",
+            "value": 13,
+            "group": "South"
+          },
+          {
+            "name": "C",
+            "value": 15,
+            "group": "South"
+          }
+        ],
+        "align": false,
+        "theme": "default",
+        "width": 600,
+        "height": 400,
+        "title": ""
+      }
+    },
+    {
+      "tool": "visualize_data",
+      "type": "waterfall",
+      "input_summary": "{\"type\":\"waterfall\",\"data\":[{\"category\":\"A\",\"value\":12,\"series\":\"North\"},{\"category\":\"B\",\"value\":18,\"series\":\"North\"},{\"category\":\"C\",\"value\":9,\"series\":\"North\"},{\"category\":\"A\",\"value\":8,\"series\":\"South\"},{\"category\":\"B\",\"value\":13,\"series\":\"South\"},{\"category\":\"C\",\"value\":15,\"series\":\"South\"}]}",
+      "remote": true,
+      "success": true,
+      "warnings": [
+        "declared MIME image/jpeg, detected image/png"
+      ],
+      "elapsed_ms": 1988,
+      "declared_mime_type": "image/jpeg",
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/visualize_data-waterfall.png",
+      "format": "png",
+      "mime_type": "image/png",
+      "bytes": 40692,
+      "width": 1800,
+      "height": 1200,
+      "spec": {
+        "type": "waterfall",
+        "data": [
+          {
+            "category": "A",
+            "value": 12
+          },
+          {
+            "category": "B",
+            "value": 18
+          },
+          {
+            "category": "C",
+            "value": 9
+          },
+          {
+            "category": "A",
+            "value": 8
+          },
+          {
+            "category": "B",
+            "value": 13
+          },
+          {
+            "category": "C",
+            "value": 15
+          }
+        ],
+        "theme": "default",
+        "width": 600,
+        "height": 400,
+        "title": "",
+        "axisXTitle": "",
+        "axisYTitle": ""
+      }
+    },
+    {
+      "tool": "visualize_data",
+      "type": "word_cloud",
+      "input_summary": "{\"type\":\"word_cloud\",\"data\":[{\"category\":\"A\",\"value\":12,\"series\":\"North\"},{\"category\":\"B\",\"value\":18,\"series\":\"North\"},{\"category\":\"C\",\"value\":9,\"series\":\"North\"},{\"category\":\"A\",\"value\":8,\"series\":\"South\"},{\"category\":\"B\",\"value\":13,\"series\":\"South\"},{\"category\":\"C\",\"value\":15,\"series\":\"South\"}]}",
+      "remote": true,
+      "success": true,
+      "warnings": [
+        "data[0].series is not used by word_cloud",
+        "data[1].series is not used by word_cloud",
+        "data[2].series is not used by word_cloud",
+        "data[3].series is not used by word_cloud",
+        "data[4].series is not used by word_cloud",
+        "data[5].series is not used by word_cloud",
+        "declared MIME image/jpeg, detected image/png"
+      ],
+      "elapsed_ms": 17118,
+      "declared_mime_type": "image/jpeg",
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/visualize_data-word_cloud.png",
+      "format": "png",
+      "mime_type": "image/png",
+      "bytes": 22022,
+      "width": 1800,
+      "height": 1200,
+      "spec": {
+        "type": "word-cloud",
+        "data": [
+          {
+            "text": "A",
+            "value": 12
+          },
+          {
+            "text": "B",
+            "value": 18
+          },
+          {
+            "text": "C",
+            "value": 9
+          },
+          {
+            "text": "A",
+            "value": 8
+          },
+          {
+            "text": "B",
+            "value": 13
+          },
+          {
+            "text": "C",
+            "value": 15
+          }
+        ],
+        "theme": "default",
+        "width": 600,
+        "height": 400,
+        "title": ""
+      }
+    },
+    {
+      "tool": "visualize_data",
+      "type": "boxplot",
+      "input_summary": "{\"type\":\"boxplot\",\"data\":[{\"value\":2,\"category\":\"A\"},{\"value\":4,\"category\":\"A\"},{\"value\":5,\"category\":\"B\"},{\"value\":8,\"category\":\"B\"},{\"value\":10,\"category\":\"C\"}]}",
+      "remote": true,
+      "success": true,
+      "warnings": [
+        "declared MIME image/jpeg, detected image/png"
+      ],
+      "elapsed_ms": 3678,
+      "declared_mime_type": "image/jpeg",
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/visualize_data-boxplot.png",
+      "format": "png",
+      "mime_type": "image/png",
+      "bytes": 24476,
+      "width": 1800,
+      "height": 1200,
+      "spec": {
+        "type": "boxplot",
+        "data": [
+          {
+            "category": "A",
+            "value": 2
+          },
+          {
+            "category": "A",
+            "value": 4
+          },
+          {
+            "category": "B",
+            "value": 5
+          },
+          {
+            "category": "B",
+            "value": 8
+          },
+          {
+            "category": "C",
+            "value": 10
+          }
+        ],
+        "theme": "default",
+        "width": 600,
+        "height": 400,
+        "title": "",
+        "axisXTitle": "",
+        "axisYTitle": ""
+      }
+    },
+    {
+      "tool": "visualize_data",
+      "type": "histogram",
+      "input_summary": "{\"type\":\"histogram\",\"data\":[{\"value\":2,\"category\":\"A\"},{\"value\":4,\"category\":\"A\"},{\"value\":5,\"category\":\"B\"},{\"value\":8,\"category\":\"B\"},{\"value\":10,\"category\":\"C\"}]}",
+      "remote": true,
+      "success": true,
+      "warnings": [
+        "declared image/jpeg, detected image/png"
+      ],
+      "elapsed_ms": 2494,
+      "output_file": "reports/local-image-smoke/images/visualize_data-histogram.png",
+      "format": "png",
+      "mime_type": "image/png",
+      "declared_mime_type": "image/jpeg",
+      "bytes": 20130,
+      "width": 1800,
+      "height": 1200,
+      "spec": {
+        "type": "histogram",
+        "data": [
+          2,
+          4,
+          5,
+          8,
+          10
+        ],
+        "theme": "default",
+        "width": 600,
+        "height": 400,
+        "title": "",
+        "axisXTitle": "",
+        "axisYTitle": ""
+      },
+      "visual_checks": []
+    },
+    {
+      "tool": "visualize_data",
+      "type": "violin",
+      "input_summary": "{\"type\":\"violin\",\"data\":[{\"value\":2,\"category\":\"A\"},{\"value\":4,\"category\":\"A\"},{\"value\":5,\"category\":\"B\"},{\"value\":8,\"category\":\"B\"},{\"value\":10,\"category\":\"C\"}]}",
+      "remote": true,
+      "success": true,
+      "warnings": [
+        "declared MIME image/jpeg, detected image/png"
+      ],
+      "elapsed_ms": 9167,
+      "declared_mime_type": "image/jpeg",
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/visualize_data-violin.png",
+      "format": "png",
+      "mime_type": "image/png",
+      "bytes": 49827,
+      "width": 1800,
+      "height": 1200,
+      "spec": {
+        "type": "violin",
+        "data": [
+          {
+            "category": "A",
+            "value": 2
+          },
+          {
+            "category": "A",
+            "value": 4
+          },
+          {
+            "category": "B",
+            "value": 5
+          },
+          {
+            "category": "B",
+            "value": 8
+          },
+          {
+            "category": "C",
+            "value": 10
+          }
+        ],
+        "theme": "default",
+        "width": 600,
+        "height": 400,
+        "title": "",
+        "axisXTitle": "",
+        "axisYTitle": ""
+      }
+    },
+    {
+      "tool": "visualize_data",
+      "type": "dual_axes",
+      "input_summary": "{\"type\":\"dual_axes\",\"data\":{\"categories\":[\"A\",\"B\",\"C\"],\"series\":[{\"type\":\"column\",\"values\":[10,20,15],\"y_label\":\"Count\"},{\"type\":\"line\",\"values\":[0.2,0.4,0.3],\"y_label\":\"Rate\"}]}}",
+      "remote": true,
+      "success": true,
+      "warnings": [
+        "declared MIME image/jpeg, detected image/png"
+      ],
+      "elapsed_ms": 7216,
+      "declared_mime_type": "image/jpeg",
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/visualize_data-dual_axes.png",
+      "format": "png",
+      "mime_type": "image/png",
+      "bytes": 71095,
+      "width": 1800,
+      "height": 1200,
+      "spec": {
+        "type": "dual-axes",
+        "categories": [
+          "A",
+          "B",
+          "C"
+        ],
+        "series": [
+          {
+            "type": "column",
+            "data": [
+              10,
+              20,
+              15
+            ],
+            "axisYTitle": "Count"
+          },
+          {
+            "type": "line",
+            "data": [
+              0.2,
+              0.4,
+              0.3
+            ],
+            "axisYTitle": "Rate"
+          }
+        ],
+        "theme": "default",
+        "width": 600,
+        "height": 400,
+        "title": "",
+        "axisXTitle": ""
+      }
+    },
+    {
+      "tool": "visualize_data",
+      "type": "liquid",
+      "input_summary": "{\"type\":\"liquid\",\"data\":{\"percent\":0.72}}",
+      "remote": true,
+      "success": true,
+      "warnings": [
+        "declared MIME image/jpeg, detected image/png"
+      ],
+      "elapsed_ms": 827,
+      "declared_mime_type": "image/jpeg",
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/visualize_data-liquid.png",
+      "format": "png",
+      "mime_type": "image/png",
+      "bytes": 81314,
+      "width": 1800,
+      "height": 1200,
+      "spec": {
+        "type": "liquid",
+        "percent": 0.72,
+        "shape": "circle",
+        "theme": "default",
+        "width": 600,
+        "height": 400,
+        "title": ""
+      }
+    },
+    {
+      "tool": "visualize_data",
+      "type": "scatter",
+      "input_summary": "{\"type\":\"scatter\",\"data\":[{\"x\":1,\"y\":2},{\"x\":2,\"y\":3.5},{\"x\":3,\"y\":2.5}]}",
+      "remote": true,
+      "success": true,
+      "warnings": [
+        "declared MIME image/jpeg, detected image/png"
+      ],
+      "elapsed_ms": 5425,
+      "declared_mime_type": "image/jpeg",
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/visualize_data-scatter.png",
+      "format": "png",
+      "mime_type": "image/png",
+      "bytes": 26294,
+      "width": 1800,
+      "height": 1200,
+      "spec": {
+        "type": "scatter",
+        "data": [
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 3.5
+          },
+          {
+            "x": 3,
+            "y": 2.5
+          }
+        ],
+        "theme": "default",
+        "width": 600,
+        "height": 400,
+        "title": "",
+        "axisXTitle": "",
+        "axisYTitle": ""
+      }
+    },
+    {
+      "tool": "visualize_data",
+      "type": "treemap",
+      "input_summary": "{\"type\":\"treemap\",\"data\":[{\"name\":\"Root\",\"value\":10,\"children\":[{\"name\":\"A\",\"value\":6},{\"name\":\"B\",\"value\":4}]}]}",
+      "remote": true,
+      "success": true,
+      "warnings": [
+        "declared MIME image/jpeg, detected image/png"
+      ],
+      "elapsed_ms": 1350,
+      "declared_mime_type": "image/jpeg",
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/visualize_data-treemap.png",
+      "format": "png",
+      "mime_type": "image/png",
+      "bytes": 12915,
+      "width": 1800,
+      "height": 1200,
+      "spec": {
+        "type": "treemap",
+        "data": [
+          {
+            "name": "Root",
+            "value": 10,
+            "children": [
+              {
+                "name": "A",
+                "value": 6
+              },
+              {
+                "name": "B",
+                "value": 4
+              }
+            ]
+          }
+        ],
+        "theme": "default",
+        "width": 600,
+        "height": 400,
+        "title": ""
+      }
+    },
+    {
+      "tool": "visualize_data",
+      "type": "spreadsheet",
+      "input_summary": "{\"type\":\"spreadsheet\",\"data\":{\"rows\":[{\"name\":\"Alice\",\"department\":\"A\",\"score\":92},{\"name\":\"Bob\",\"department\":\"B\",\"score\":87}],\"row_fields\":[\"department\"],\"value_fields\":[\"score\"]}}",
+      "remote": true,
+      "success": true,
+      "warnings": [
+        "declared MIME image/jpeg, detected image/png"
+      ],
+      "elapsed_ms": 6486,
+      "declared_mime_type": "image/jpeg",
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/visualize_data-spreadsheet.png",
+      "format": "png",
+      "mime_type": "image/png",
+      "bytes": 9826,
+      "width": 1200,
+      "height": 184,
+      "spec": {
+        "type": "spreadsheet",
+        "data": [
+          {
+            "name": "Alice",
+            "department": "A",
+            "score": 92
+          },
+          {
+            "name": "Bob",
+            "department": "B",
+            "score": 87
+          }
+        ],
+        "rows": [
+          "department"
+        ],
+        "values": [
+          "score"
+        ],
+        "theme": "default",
+        "width": 600,
+        "height": 400
+      }
+    },
+    {
+      "tool": "visualize_structure",
+      "type": "flow",
+      "input_summary": "{\"type\":\"flow\",\"data\":{\"nodes\":[{\"id\":\"start\",\"label\":\"Start\"},{\"id\":\"finish\",\"label\":\"Finish\"}],\"edges\":[{\"source\":\"start\",\"target\":\"finish\",\"label\":\"Run\",\"value\":5}]}}",
+      "remote": true,
+      "success": true,
+      "warnings": [
+        "declared MIME image/jpeg, detected image/png"
+      ],
+      "elapsed_ms": 7940,
+      "declared_mime_type": "image/jpeg",
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/visualize_structure-flow.png",
+      "format": "png",
+      "mime_type": "image/png",
+      "bytes": 22590,
+      "width": 1800,
+      "height": 1200,
+      "spec": {
+        "type": "flow-diagram",
+        "data": {
+          "nodes": [
+            {
+              "name": "Start"
+            },
+            {
+              "name": "Finish"
+            }
+          ],
+          "edges": [
+            {
+              "source": "Start",
+              "target": "Finish",
+              "name": "Run"
+            }
+          ]
+        },
+        "theme": "default",
+        "width": 600,
+        "height": 400
+      }
+    },
+    {
+      "tool": "visualize_structure",
+      "type": "network",
+      "input_summary": "{\"type\":\"network\",\"data\":{\"nodes\":[{\"id\":\"start\",\"label\":\"Start\"},{\"id\":\"finish\",\"label\":\"Finish\"}],\"edges\":[{\"source\":\"start\",\"target\":\"finish\",\"label\":\"Run\",\"value\":5}]}}",
+      "remote": true,
+      "success": true,
+      "warnings": [
+        "declared MIME image/jpeg, detected image/png"
+      ],
+      "elapsed_ms": 1352,
+      "declared_mime_type": "image/jpeg",
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/visualize_structure-network.png",
+      "format": "png",
+      "mime_type": "image/png",
+      "bytes": 53493,
+      "width": 1800,
+      "height": 1200,
+      "spec": {
+        "type": "network-graph",
+        "data": {
+          "nodes": [
+            {
+              "name": "Start"
+            },
+            {
+              "name": "Finish"
+            }
+          ],
+          "edges": [
+            {
+              "source": "Start",
+              "target": "Finish",
+              "name": "Run"
+            }
+          ]
+        },
+        "theme": "default",
+        "width": 600,
+        "height": 400
+      }
+    },
+    {
+      "tool": "visualize_structure",
+      "type": "sankey",
+      "input_summary": "{\"type\":\"sankey\",\"data\":{\"nodes\":[{\"id\":\"start\",\"label\":\"Start\"},{\"id\":\"finish\",\"label\":\"Finish\"}],\"edges\":[{\"source\":\"start\",\"target\":\"finish\",\"label\":\"Run\",\"value\":5}]}}",
+      "remote": true,
+      "success": true,
+      "warnings": [
+        "declared MIME image/jpeg, detected image/png"
+      ],
+      "elapsed_ms": 12773,
+      "declared_mime_type": "image/jpeg",
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/visualize_structure-sankey.png",
+      "format": "png",
+      "mime_type": "image/png",
+      "bytes": 15617,
+      "width": 1800,
+      "height": 1200,
+      "spec": {
+        "type": "sankey",
+        "data": [
+          {
+            "source": "Start",
+            "target": "Finish",
+            "value": 5
+          }
+        ],
+        "nodeAlign": "center",
+        "theme": "default",
+        "width": 600,
+        "height": 400,
+        "title": ""
+      }
+    },
+    {
+      "tool": "visualize_structure",
+      "type": "fishbone",
+      "input_summary": "{\"type\":\"fishbone\",\"data\":{\"label\":\"Root\",\"children\":[{\"label\":\"Topic A\",\"children\":[{\"label\":\"Detail\"}]},{\"label\":\"Topic B\"}]}}",
+      "remote": true,
+      "success": true,
+      "warnings": [
+        "declared MIME image/jpeg, detected image/png"
+      ],
+      "elapsed_ms": 485,
+      "declared_mime_type": "image/jpeg",
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/visualize_structure-fishbone.png",
+      "format": "png",
+      "mime_type": "image/png",
+      "bytes": 32957,
+      "width": 1800,
+      "height": 1200,
+      "spec": {
+        "type": "fishbone-diagram",
+        "data": {
+          "name": "Root",
+          "children": [
+            {
+              "name": "Topic A",
+              "children": [
+                {
+                  "name": "Detail"
+                }
+              ]
+            },
+            {
+              "name": "Topic B"
+            }
+          ]
+        },
+        "theme": "default",
+        "width": 600,
+        "height": 400
+      }
+    },
+    {
+      "tool": "visualize_structure",
+      "type": "mind_map",
+      "input_summary": "{\"type\":\"mind_map\",\"data\":{\"label\":\"Root\",\"children\":[{\"label\":\"Topic A\",\"children\":[{\"label\":\"Detail\"}]},{\"label\":\"Topic B\"}]}}",
+      "remote": true,
+      "success": true,
+      "warnings": [
+        "declared MIME image/jpeg, detected image/png"
+      ],
+      "elapsed_ms": 1166,
+      "declared_mime_type": "image/jpeg",
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/visualize_structure-mind_map.png",
+      "format": "png",
+      "mime_type": "image/png",
+      "bytes": 27490,
+      "width": 1800,
+      "height": 1200,
+      "spec": {
+        "type": "mind-map",
+        "data": {
+          "name": "Root",
+          "children": [
+            {
+              "name": "Topic A",
+              "children": [
+                {
+                  "name": "Detail"
+                }
+              ]
+            },
+            {
+              "name": "Topic B"
+            }
+          ]
+        },
+        "theme": "default",
+        "width": 600,
+        "height": 400
+      }
+    },
+    {
+      "tool": "visualize_structure",
+      "type": "organization",
+      "input_summary": "{\"type\":\"organization\",\"data\":{\"label\":\"Root\",\"children\":[{\"label\":\"Topic A\",\"children\":[{\"label\":\"Detail\"}]},{\"label\":\"Topic B\"}]}}",
+      "remote": true,
+      "success": true,
+      "warnings": [
+        "declared MIME image/jpeg, detected image/png"
+      ],
+      "elapsed_ms": 1184,
+      "declared_mime_type": "image/jpeg",
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/visualize_structure-organization.png",
+      "format": "png",
+      "mime_type": "image/png",
+      "bytes": 41005,
+      "width": 1800,
+      "height": 1200,
+      "spec": {
+        "type": "organization-chart",
+        "data": {
+          "name": "Root",
+          "children": [
+            {
+              "name": "Topic A",
+              "children": [
+                {
+                  "name": "Detail"
+                }
+              ]
+            },
+            {
+              "name": "Topic B"
+            }
+          ]
+        },
+        "orient": "vertical",
+        "theme": "default",
+        "width": 600,
+        "height": 400
+      }
+    },
+    {
+      "tool": "visualize_structure",
+      "type": "venn",
+      "input_summary": "{\"type\":\"venn\",\"data\":[{\"sets\":[\"A\"],\"value\":10},{\"sets\":[\"B\"],\"value\":20},{\"sets\":[\"A\",\"B\"],\"value\":5}]}",
+      "remote": true,
+      "success": true,
+      "warnings": [
+        "declared image/jpeg, detected image/png"
+      ],
+      "elapsed_ms": 399,
+      "output_file": "reports/local-image-smoke/images/visualize_structure-venn.png",
+      "format": "png",
+      "mime_type": "image/png",
+      "declared_mime_type": "image/jpeg",
+      "bytes": 46065,
+      "width": 1800,
+      "height": 1200,
+      "spec": {
+        "type": "venn",
+        "data": [
+          {
+            "value": 10,
+            "sets": [
+              "A"
+            ]
+          },
+          {
+            "value": 20,
+            "sets": [
+              "B"
+            ]
+          },
+          {
+            "value": 5,
+            "sets": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "theme": "default",
+        "width": 600,
+        "height": 400,
+        "title": ""
+      },
+      "visual_checks": []
+    },
+    {
+      "tool": "visualize_map",
+      "type": "district",
+      "region": "china",
+      "input_summary": "{\"type\":\"district\",\"region\":\"china\",\"data\":{\"region\":\"中国\",\"label\":\"测试值\",\"values\":[{\"name\":\"北京市\",\"value\":100}]},\"title\":\"单值行政区兼容测试\"}",
+      "remote": true,
+      "success": true,
+      "warnings": [],
+      "warning_visibility": "_meta.warnings was not exposed by the DeepSeek client",
+      "verification": "Windows DeepSeek real MCP call; image URL supplied by client",
+      "elapsed_ms": null,
+      "output_file": "reports/local-image-smoke/images/visualize-map-china-district-single-value.png",
+      "format": "png",
+      "mime_type": "image/png",
+      "declared_mime_type": "image/png",
+      "bytes": 161876,
+      "width": 1600,
+      "height": 1000,
+      "spec": {
+        "type": "district",
+        "data": {
+          "region": "中国",
+          "label": "测试值",
+          "values": [
+            {
+              "name": "北京市",
+              "value": 100
+            }
+          ],
+          "dataType": "enum",
+          "colors": [
+            "#1783FF"
+          ]
+        },
+        "title": "单值行政区兼容测试",
+        "normalization": {
+          "sourceDataType": "number",
+          "applied": "single-value-enum-fallback"
+        }
+      },
+      "visual_checks": [
+        "PNG magic bytes verified",
+        "Pillow verified image opens at 1600x1000",
+        "DeepSeek client did not expose _meta.warnings"
+      ]
+    },
+    {
+      "tool": "visualize_map",
+      "type": "pin",
+      "region": "china",
+      "input_summary": "{\"type\":\"pin\",\"data\":[\"杭州西湖\",\"杭州灵隐寺\"]}",
+      "remote": true,
+      "success": true,
+      "warnings": [],
+      "elapsed_ms": 8584,
+      "output_file": "reports/local-image-smoke/images/visualize-map-china-pin.png",
+      "format": "png",
+      "mime_type": "image/png",
+      "declared_mime_type": "image/png",
+      "bytes": 77508,
+      "width": 1600,
+      "height": 1000,
+      "spec": {
+        "type": "pin-map",
+        "title": "地点分布",
+        "data": [
+          "杭州西湖",
+          "杭州灵隐寺"
+        ],
+        "width": 1600,
+        "height": 1000
+      },
+      "visual_checks": []
+    },
+    {
+      "tool": "visualize_map",
+      "type": "path",
+      "region": "china",
+      "input_summary": "{\"type\":\"path\",\"data\":[[\"西安钟楼\",\"西安大雁塔\"]]}",
+      "remote": true,
+      "success": true,
+      "warnings": [],
+      "elapsed_ms": 1501,
+      "output_file": "reports/local-image-smoke/images/visualize-map-china-path.png",
+      "format": "png",
+      "mime_type": "image/png",
+      "declared_mime_type": "image/png",
+      "bytes": 308361,
+      "width": 1600,
+      "height": 1000,
+      "spec": {
+        "type": "path-map",
+        "title": "路线地图",
+        "data": [
+          {
+            "data": [
+              "西安钟楼",
+              "西安大雁塔"
+            ]
+          }
+        ],
+        "width": 1600,
+        "height": 1000
+      },
+      "visual_checks": []
+    }
+  ],
+  "verification_notes": [
+    "China district single-value case was generated by DeepSeek on Windows through a real MCP call and AntV remote chain.",
+    "The supplied image was downloaded and verified as a non-empty PNG with Pillow (1600x1000).",
+    "DeepSeek did not expose _meta.warnings; warning presence in the original MCP response is therefore not independently confirmed.",
+    "Compatibility strategy: one distinct finite China district value is converted to a one-color enum mapping before the AntV request, avoiding min=max continuous-scale NaN colors."
+  ]
+}

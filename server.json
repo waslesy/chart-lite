@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.antvis/mcp-server-chart",
-  "description": "A Model Context Protocol server for generating charts using AntV.",
+  "name": "io.github.waslesy/chart-lite",
+  "description": "A lightweight MCP visualization server with four dynamic public tools.",
   "repository": {
-    "url": "https://github.com/antvis/mcp-server-chart",
+    "url": "https://github.com/waslesy/chart-lite",
     "source": "github"
   },
   "version": "{{VERSION}}",
@@ -11,7 +11,7 @@
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
-      "identifier": "@antv/mcp-server-chart",
+      "identifier": "chart-lite-mcp",
       "version": "{{VERSION}}",
       "transport": {
         "type": "stdio"

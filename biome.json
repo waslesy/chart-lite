@@ -7,7 +7,14 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "ignore": ["node_modules", "build", "coverage"]
+    "ignore": [
+      "node_modules",
+      "build",
+      "coverage",
+      "reports",
+      "src/data",
+      "__tests__/charts"
+    ]
   },
   "formatter": {
     "enabled": true,

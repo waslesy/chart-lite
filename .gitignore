@@ -1,36 +1,47 @@
-# Logs
-logs
+# Dependencies and package-manager caches
+node_modules/
+.pnpm-store/
+.npm/
+.cache/
+
+# Build and test output
+build/
+dist/
+lib/
+esm/
+coverage/
+
+# Local environment files (the public template is intentionally tracked)
+.env
+.env.*
+!.env.example
+
+# Logs and temporary diagnostics
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 lerna-debug.log*
-yarn.lock
+reports/local-image-smoke/retry-failed-images/
+reports/local-image-smoke/retry-failed-results.json
+reports/local-image-smoke/china-district-single-result.json
 
-# Sys
+# Python caches
+**/__pycache__/
+**pycache**/
+*.pyc
+
+# OS and editor files
 .DS_Store
-.idea
+Thumbs.db
+.vscode/
+.idea/
+.histor/
+.codebuddy/
 
-# Node
-node_modules/
-
-# Build
-dist
-lib
-esm
-build
-
-# Test
-coverage
-
-# Editor
-.vscode
-.histor
-
-# Package
+# Local lock files not maintained by this npm project
+yarn.lock
 package-lock.json
 pnpm-lock.yaml
 bun.lock
-
-# IDE
-.codebuddy

@@ -1,130 +1,187 @@
 import { ErrorCode, McpError } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
-import * as Charts from "../charts";
+import { MathInputError } from "../math/expression";
+import { mathToolResult } from "../math/plot";
+import { renderOverseasMap } from "../overseas/svg";
+import { OverseasMapInputError } from "../overseas/types";
+import { getTypesForFamily, getVisualizationEntry } from "../routing/registry";
+import {
+  PublicInputError,
+  type PublicVisualizationArgs,
+  type VisualizationFamily,
+} from "../routing/types";
 import { generateChartUrl, generateMap } from "./generate";
 import { logger } from "./logger";
 import { ValidateError } from "./validator";
 
-// Chart type mapping
-const CHART_TYPE_MAP = {
-  generate_area_chart: "area",
-  generate_bar_chart: "bar",
-  generate_boxplot_chart: "boxplot",
-  generate_column_chart: "column",
-  generate_district_map: "district-map",
-  generate_dual_axes_chart: "dual-axes",
-  generate_fishbone_diagram: "fishbone-diagram",
-  generate_flow_diagram: "flow-diagram",
-  generate_funnel_chart: "funnel",
-  generate_histogram_chart: "histogram",
-  generate_line_chart: "line",
-  generate_liquid_chart: "liquid",
-  generate_mind_map: "mind-map",
-  generate_network_graph: "network-graph",
-  generate_organization_chart: "organization-chart",
-  generate_path_map: "path-map",
-  generate_pie_chart: "pie",
-  generate_pin_map: "pin-map",
-  generate_radar_chart: "radar",
-  generate_sankey_chart: "sankey",
-  generate_scatter_chart: "scatter",
-  generate_treemap_chart: "treemap",
-  generate_venn_chart: "venn",
-  generate_violin_chart: "violin",
-  generate_waterfall_chart: "waterfall",
-  generate_word_cloud_chart: "word-cloud",
-  generate_spreadsheet: "spreadsheet",
-} as const;
+const TOOL_FAMILIES: Record<string, VisualizationFamily> = {
+  visualize_data: "data",
+  visualize_structure: "structure",
+  visualize_map: "map",
+};
 
-// Pre-compile Zod schemas at module load time to avoid recompiling on every request.
-// biome-ignore lint/suspicious/noExplicitAny: schema types vary per chart
-const COMPILED_SCHEMA_CACHE = new Map<string, z.ZodObject<any>>();
-for (const chartType of Object.values(CHART_TYPE_MAP)) {
-  const schema = Charts[chartType as keyof typeof Charts]?.schema;
-  if (schema) {
-    COMPILED_SCHEMA_CACHE.set(chartType, z.object(schema));
+function publicArguments(value: unknown): PublicVisualizationArgs {
+  if (!value || typeof value !== "object" || Array.isArray(value))
+    throw new PublicInputError("arguments", "must be an object");
+  const args = value as Record<string, unknown>;
+  for (const key of Object.keys(args)) {
+    if (!["type", "region", "data", "title", "options"].includes(key))
+      throw new PublicInputError(key, "is not a supported top-level field");
   }
+  if (typeof args.type !== "string" || args.type.length === 0)
+    throw new PublicInputError("type", "must be a non-empty string");
+  if (
+    args.region !== undefined &&
+    args.region !== "china" &&
+    args.region !== "overseas"
+  )
+    throw new PublicInputError("region", "must be 'china' or 'overseas'");
+  if (!("data" in args)) throw new PublicInputError("data", "is required");
+  if (args.title !== undefined && typeof args.title !== "string")
+    throw new PublicInputError("title", "must be a string");
+  if (
+    args.options !== undefined &&
+    (!args.options ||
+      typeof args.options !== "object" ||
+      Array.isArray(args.options))
+  )
+    throw new PublicInputError("options", "must be an object");
+  return args as PublicVisualizationArgs;
 }
 
-/**
- * Call a tool to generate a chart based on the provided name and arguments.
- * @param tool The name of the tool to call, e.g., "generate_area_chart".
- * @param args The arguments for the tool, which should match the expected schema for the chart type.
- * @returns
- */
-export async function callTool(tool: string, args: object = {}) {
-  logger.info(`Calling tool: ${tool}`);
-  const chartType = CHART_TYPE_MAP[tool as keyof typeof CHART_TYPE_MAP];
+function validationIssue(error: z.ZodError): { path: string; message: string } {
+  const issue = error.issues[0];
+  const path = issue.path.length > 0 ? issue.path.join(".") : "arguments";
+  return {
+    path,
+    message: `${issue.message.charAt(0).toLowerCase()}${issue.message.slice(1)}`,
+  };
+}
 
-  if (!chartType) {
-    logger.error(`Unknown tool: ${tool}`);
-    throw new McpError(ErrorCode.MethodNotFound, `Unknown tool: ${tool}.`);
+async function callVisualization(
+  tool: string,
+  family: VisualizationFamily,
+  raw: unknown,
+) {
+  let args: PublicVisualizationArgs;
+  try {
+    args = publicArguments(raw);
+  } catch (error) {
+    if (error instanceof PublicInputError)
+      throw new McpError(
+        ErrorCode.InvalidParams,
+        `Invalid data for ${tool}. Problem: ${error.path} ${error.message}.`,
+      );
+    throw error;
+  }
+
+  const entry = getVisualizationEntry(family, args.type);
+  if (!entry) {
+    throw new McpError(
+      ErrorCode.InvalidParams,
+      `Invalid type "${args.type}" for ${tool}. Supported: ${getTypesForFamily(family).join(", ")}.`,
+    );
+  }
+
+  const region = args.region ?? "china";
+  if (family !== "map" && args.region !== undefined)
+    throw new McpError(
+      ErrorCode.InvalidParams,
+      `Invalid data for ${tool}. Problem: region is only supported by visualize_map.`,
+    );
+  if (family === "map" && region === "overseas") {
+    try {
+      return renderOverseasMap({
+        type: args.type as "district" | "pin" | "path",
+        region,
+        data: args.data,
+        ...(args.title === undefined ? {} : { title: args.title }),
+        ...(args.options === undefined ? {} : { options: args.options }),
+      });
+    } catch (error) {
+      if (error instanceof OverseasMapInputError)
+        throw new McpError(
+          ErrorCode.InvalidParams,
+          `Invalid data for ${tool} type "${args.type}" region "overseas". Expected: ${entry.expected}. Problem: ${error.path} ${error.message}.`,
+        );
+      throw error;
+    }
   }
 
   try {
-    // Validate input using Zod before sending to API.
-    // Use pre-compiled schema from cache to avoid recompiling on every call.
-    const compiledSchema = COMPILED_SCHEMA_CACHE.get(chartType);
-
-    if (compiledSchema) {
-      // Use safeParse instead of parse and try-catch.
-      const result = compiledSchema.safeParse(args);
-      if (!result.success) {
-        logger.error(`Invalid parameters: ${result.error.message}`);
-        throw new McpError(
-          ErrorCode.InvalidParams,
-          `Invalid parameters: ${result.error.message}`,
-        );
-      }
+    const adapted = entry.adapter(args);
+    const validated = z.object(entry.chart.schema).safeParse(adapted.args);
+    if (!validated.success) {
+      const issue = validationIssue(validated.error);
+      throw new PublicInputError(issue.path, issue.message);
     }
-
-    const isMapChartTool = [
-      "generate_district_map",
-      "generate_path_map",
-      "generate_pin_map",
-    ].includes(tool);
-
-    if (isMapChartTool) {
-      // For map charts, we use the generateMap function, and return the mcp result.
-      const { metadata, ...result } = await generateMap(tool, args);
-      return result;
-    }
-
-    const url = await generateChartUrl(chartType, args);
-    logger.info(`Generated chart URL: ${url}`);
-
-    return {
-      content: [
-        {
-          type: "text",
-          text: url,
-        },
-      ],
-      _meta: {
-        description:
-          "The content returned by MCP is the remote image URL of the visualization chart, which can be rendered using Markdown or HTML image tags. The _meta.spec content corresponds to the chart's configuration and spec, which can be rendered using AntV GPT-Vis chart components.",
-        spec: { type: chartType, ...args },
+    const normalized = validated.data as Record<string, unknown>;
+    const meta = {
+      spec: {
+        type: entry.internalType,
+        ...normalized,
+        ...(adapted.meta === undefined ? {} : { normalization: adapted.meta }),
       },
+      ...(adapted.warnings.length > 0 ? { warnings: adapted.warnings } : {}),
     };
-    // biome-ignore lint/suspicious/noExplicitAny: <explanation>
-  } catch (error: any) {
-    const message = error?.message || "Unknown error";
-    logger.error(`Failed to generate chart: ${message}.`);
+
+    if (entry.renderer === "map") {
+      const response = await generateMap(entry.mapTool as string, normalized);
+      const { metadata: _metadata, ...result } = response;
+      return { ...result, _meta: meta };
+    }
+
+    const url = await generateChartUrl(entry.internalType, normalized);
+    return {
+      content: [{ type: "text" as const, text: url }],
+      _meta: meta,
+    };
+  } catch (error) {
+    if (error instanceof PublicInputError) {
+      throw new McpError(
+        ErrorCode.InvalidParams,
+        `Invalid data for ${tool} type "${args.type}". Expected: ${entry.expected}. Problem: ${error.path} ${error.message}.`,
+      );
+    }
+    if (error instanceof ValidateError) {
+      throw new McpError(
+        ErrorCode.InvalidParams,
+        `Invalid data for ${tool} type "${args.type}". Expected: ${entry.expected}. Problem: ${error.message}.`,
+      );
+    }
     if (error instanceof McpError) throw error;
-    if (error instanceof ValidateError)
-      throw new McpError(ErrorCode.InvalidParams, error.message);
-    // Return isError content instead of throwing InternalError (-32603).
-    // InternalError is treated as a server crash by MCP clients; agents
-    // cannot recover from it. Returning isError: true with a descriptive
-    // message lets agents self-correct (e.g., fix their input and retry).
+    const message =
+      error instanceof Error ? error.message : "Unknown rendering error";
+    logger.error(`Failed to render ${tool} type ${args.type}: ${message}`);
     return {
       content: [
         {
-          type: "text",
-          text: `Failed to generate chart: ${message}. Please check that the data matches the expected format for this chart type.`,
+          type: "text" as const,
+          text: `Failed to generate ${args.type}: ${message}`,
         },
       ],
       isError: true,
     };
   }
+}
+
+export async function callTool(tool: string, args: unknown = {}) {
+  logger.info(`Calling tool: ${tool}`);
+  if (tool === "plot_math") {
+    try {
+      return mathToolResult(args);
+    } catch (error) {
+      if (error instanceof MathInputError) {
+        throw new McpError(
+          ErrorCode.InvalidParams,
+          `Invalid data for plot_math. Problem: ${error.path} ${error.message}.`,
+        );
+      }
+      throw error;
+    }
+  }
+  const family = TOOL_FAMILIES[tool];
+  if (!family)
+    throw new McpError(ErrorCode.MethodNotFound, `Unknown tool: ${tool}.`);
+  return callVisualization(tool, family, args);
 }

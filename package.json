@@ -1,7 +1,7 @@
 {
-  "name": "@antv/mcp-server-chart",
-  "description": "A Model Context Protocol server for generating charts using AntV. This is a TypeScript-based MCP server that provides chart generation capabilities. It allows you to create various types of charts through MCP tools.",
-  "mcpName": "io.github.antvis/mcp-server-chart",
+  "name": "chart-lite-mcp",
+  "description": "A lightweight MCP visualization server with four dynamic tools, 27 chart types, local math plotting, and China/overseas maps.",
+  "mcpName": "io.github.waslesy/chart-lite",
   "version": "0.9.11",
   "main": "build/index.js",
   "types": "build/index.d.ts",
@@ -9,9 +9,9 @@
     "./sdk": "./build/sdk.js"
   },
   "scripts": {
-    "prebuild": "rm -rf build/*",
+    "prebuild": "node -e \"require('node:fs').rmSync('build',{recursive:true,force:true})\"",
     "build": "tsc && tsc-alias -p tsconfig.json",
-    "postbuild": "chmod +x build/index.js",
+    "postbuild": "node scripts/postbuild.cjs",
     "start": "npx @modelcontextprotocol/inspector node build/index.js",
     "prepare": "husky && npm run build",
     "prepublishOnly": "npm run build",
@@ -25,21 +25,33 @@
     ]
   },
   "bin": {
-    "mcp-server-chart": "./build/index.js"
+    "chart-lite": "./build/index.js"
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.org/",
     "access": "public"
   },
-  "files": ["build"],
-  "keywords": ["antv", "mcp", "data-visualization", "chart", "graph", "map"],
+  "files": ["build", ".env.example"],
+  "keywords": [
+    "mcp",
+    "visualization",
+    "chart",
+    "graph",
+    "map",
+    "math-plot",
+    "antv"
+  ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/antvis/mcp-server-chart"
+    "url": "git+https://github.com/waslesy/chart-lite.git"
+  },
+  "homepage": "https://github.com/waslesy/chart-lite#readme",
+  "bugs": {
+    "url": "https://github.com/waslesy/chart-lite/issues"
   },
   "author": {
-    "name": "AntV",
-    "url": "https://antv.antgroup.com/"
+    "name": "waslesy",
+    "url": "https://github.com/waslesy"
   },
   "license": "MIT",
   "engines": {

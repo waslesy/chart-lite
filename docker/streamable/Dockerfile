@@ -4,8 +4,9 @@ FROM node:lts
 # Set workdir
 WORKDIR /app
 
-# Global install of @antv/mcp-server-chart
-RUN npm install -g @antv/mcp-server-chart
+# Install the local chart-lite source instead of an upstream npm package.
+COPY . /app
+RUN npm install --ignore-scripts && npm run build
 
 # Start the server (using streamable for transmission)
-CMD ["mcp-server-chart", "--transport", "streamable", "--port", "1122"]
+CMD ["node", "build/index.js", "--transport", "streamable", "--port", "1122"]

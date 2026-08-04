@@ -1,10 +1,10 @@
 services:
-  mcp-server-chart:
+  chart-lite:
     build:
       context: .          
       dockerfile: Dockerfile
-    image: mcp-server-chart:stable
-    container_name: mcp-server-chart-1
+    image: chart-lite:stable
+    container_name: chart-lite-1
     environment:
        - VIS_REQUEST_SERVER=http://localhost:3000/render
     command: ["node", "build/index.js", "--transport", "streamable", "--port", "1122", "--host", "0.0.0.0"]

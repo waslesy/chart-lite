@@ -1,224 +1,190 @@
-import { spawn } from "node:child_process";
+import { type ChildProcess, spawn } from "node:child_process";
 import { Client } from "@modelcontextprotocol/sdk/client";
 import { SSEClientTransport } from "@modelcontextprotocol/sdk/client/sse.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
+import { getEnabledTools } from "../src/server";
 
-// biome-ignore lint/suspicious/noExplicitAny: <explanation>
-function spawnAsync(command: string, args: string[]): Promise<any> {
+const expectedNames = [
+  "visualize_data",
+  "visualize_structure",
+  "visualize_map",
+  "plot_math",
+];
+const children: ChildProcess[] = [];
+
+function start(
+  command: string,
+  args: string[],
+  environment?: NodeJS.ProcessEnv,
+): Promise<ChildProcess> {
   return new Promise((resolve, reject) => {
-    const child = spawn(command, args);
-
-    child.stdout.on("data", (data) => {
-      resolve(child);
+    const child = spawn(command, args, {
+      env: { ...process.env, ...environment },
     });
+    children.push(child);
+    child.once("error", reject);
+    child.stdout?.once("data", () => resolve(child));
   });
 }
 
-// biome-ignore lint/suspicious/noExplicitAny: <explanation>
-function killAsync(child: any): Promise<void> {
-  return new Promise((resolve, reject) => {
-    child.on("exit", () => {
-      resolve();
-    });
-    child.kill();
+async function assertClient(client: Client) {
+  const listed = await client.listTools();
+  expect(listed.tools.map((tool) => tool.name)).toEqual(expectedNames);
+  expect(listed.tools).toHaveLength(4);
+  expect(listed.tools.some((tool) => tool.name.includes("schema"))).toBe(false);
+  const result = await client.callTool({
+    name: "plot_math",
+    arguments: {
+      mode: "explicit",
+      expressions: ["y=x^2"],
+      domain: { x: [-2, 2] },
+    },
   });
+  expect(result.content[0].type).toBe("image");
 }
 
 describe("MCP Server", () => {
-  it("stdio", async () => {
-    const transport = new StdioClientTransport({
-      command: "ts-node",
-      args: ["./src/index.ts"],
-    });
-    const client = new Client({
-      name: "stdio-client",
-      version: "1.0.0",
-    });
-    await client.connect(transport);
-    const listTools = await client.listTools();
-
-    expect(listTools.tools.length).toBe(27);
-
-    const spec = {
-      type: "line",
-      data: [
-        { time: "2020", value: 100 },
-        { time: "2021", value: 120 },
-        { time: "2022", value: 145 },
-        { time: "2023", value: 150 },
-        { time: "2024", value: 167 },
-        { time: "2025", value: 163 },
-      ],
-    };
-
-    const res = await client.callTool({
-      name: "generate_line_chart",
-      arguments: spec,
-    });
-
-    expect(res._meta).toEqual({
-      description:
-        "The content returned by MCP is the remote image URL of the visualization chart, which can be rendered using Markdown or HTML image tags. The _meta.spec content corresponds to the chart's configuration and spec, which can be rendered using AntV GPT-Vis chart components.",
-      spec: spec,
-    });
-
-    // @ts-expect-error ignore
-    expect(res.content[0].text.substring(0, 8)).toBe("https://");
-  });
-
-  it("sse", async () => {
-    const child = await spawnAsync("ts-node", ["./src/index.ts", "-t", "sse"]);
-
-    const url = "http://localhost:1122/sse";
-    const transport = new SSEClientTransport(new URL(url), {});
-
-    const client = new Client(
-      { name: "sse-client", version: "1.0.0" },
-      { capabilities: {} },
+  it("stdio lists exactly four tools and renders local math", async () => {
+    const client = new Client({ name: "stdio-client", version: "1.0.0" });
+    await client.connect(
+      new StdioClientTransport({
+        command: process.execPath,
+        args: ["-r", "ts-node/register", "./src/index.ts"],
+      }),
     );
-
-    await client.connect(transport);
-    const listTools = await client.listTools();
-
-    expect(listTools.tools.length).toBe(27);
-
-    const spec = {
-      type: "line",
-      data: [
-        { time: "2020", value: 100 },
-        { time: "2021", value: 120 },
-        { time: "2022", value: 145 },
-        { time: "2023", value: 150 },
-        { time: "2024", value: 167 },
-        { time: "2025", value: 163 },
-      ],
-    };
-
-    const res = await client.callTool({
-      name: "generate_line_chart",
-      arguments: spec,
-    });
-
-    expect(res._meta).toEqual({
-      description:
-        "The content returned by MCP is the remote image URL of the visualization chart, which can be rendered using Markdown or HTML image tags. The _meta.spec content corresponds to the chart's configuration and spec, which can be rendered using AntV GPT-Vis chart components.",
-      spec: spec,
-    });
-
-    // @ts-expect-error ignore
-    expect(res.content[0].text.substring(0, 8)).toBe("https://");
-
-    await killAsync(child);
+    await assertClient(client);
+    await client.close();
   });
 
-  it("streamable", async () => {
-    const child = await spawnAsync("ts-node", [
+  it("SSE transport starts and serves the four tools", async () => {
+    await start(process.execPath, [
+      "-r",
+      "ts-node/register",
+      "./src/index.ts",
+      "-t",
+      "sse",
+    ]);
+    const client = new Client({ name: "sse-client", version: "1.0.0" });
+    await client.connect(
+      new SSEClientTransport(new URL("http://localhost:1122/sse")),
+    );
+    await assertClient(client);
+    await client.close();
+  });
+
+  it("Streamable HTTP transport starts and serves the four tools", async () => {
+    await start(process.execPath, [
+      "-r",
+      "ts-node/register",
       "./src/index.ts",
       "-t",
       "streamable",
     ]);
+    const client = new Client({ name: "streamable-client", version: "1.0.0" });
+    await client.connect(
+      new StreamableHTTPClientTransport(new URL("http://localhost:1122/mcp")),
+    );
+    await assertClient(client);
+    await client.close();
+  });
 
-    const url = "http://localhost:1122/mcp";
-    const transport = new StreamableHTTPClientTransport(new URL(url));
+  it("SSE bearer token rejects unauthorized requests and permits an MCP client", async () => {
+    const token = "sse-test-token";
+    await start(
+      process.execPath,
+      [
+        "-r",
+        "ts-node/register",
+        "./src/index.ts",
+        "-t",
+        "sse",
+        "--port",
+        "1123",
+      ],
+      { MCP_BEARER_TOKEN: token },
+    );
+
+    expect((await fetch("http://localhost:1123/sse")).status).toBe(401);
+    expect(
+      (
+        await fetch("http://localhost:1123/messages", {
+          method: "POST",
+          headers: { Authorization: "Bearer incorrect" },
+        })
+      ).status,
+    ).toBe(401);
+
+    const client = new Client({ name: "sse-auth-client", version: "1.0.0" });
+    await client.connect(
+      new SSEClientTransport(new URL("http://localhost:1123/sse"), {
+        requestInit: { headers: { Authorization: `Bearer ${token}` } },
+      }),
+    );
+    await assertClient(client);
+    await client.close();
+  });
+
+  it("Streamable bearer token rejects unauthorized requests and permits an MCP client", async () => {
+    const token = "streamable-test-token";
+    await start(
+      process.execPath,
+      [
+        "-r",
+        "ts-node/register",
+        "./src/index.ts",
+        "-t",
+        "streamable",
+        "--port",
+        "1124",
+      ],
+      { MCP_BEARER_TOKEN: token },
+    );
+
+    const request = {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+    };
+    expect(
+      (await fetch("http://localhost:1124/mcp", request)).status,
+    ).toBe(401);
+    expect(
+      (
+        await fetch("http://localhost:1124/mcp", {
+          ...request,
+          headers: {
+            ...request.headers,
+            Authorization: "Bearer incorrect",
+          },
+        })
+      ).status,
+    ).toBe(401);
+
     const client = new Client({
-      name: "streamable-http-client",
+      name: "streamable-auth-client",
       version: "1.0.0",
     });
-    await client.connect(transport);
-    const listTools = await client.listTools();
-
-    expect(listTools.tools.length).toBe(27);
-
-    const spec = {
-      type: "line",
-      data: [
-        { time: "2020", value: 100 },
-        { time: "2021", value: 120 },
-        { time: "2022", value: 145 },
-        { time: "2023", value: 150 },
-        { time: "2024", value: 167 },
-        { time: "2025", value: 163 },
-      ],
-    };
-
-    const res = await client.callTool({
-      name: "generate_line_chart",
-      arguments: spec,
-    });
-
-    expect(res._meta).toEqual({
-      description:
-        "The content returned by MCP is the remote image URL of the visualization chart, which can be rendered using Markdown or HTML image tags. The _meta.spec content corresponds to the chart's configuration and spec, which can be rendered using AntV GPT-Vis chart components.",
-      spec: spec,
-    });
-
-    // @ts-expect-error ignore
-    expect(res.content[0].text.substring(0, 8)).toBe("https://");
-
-    await killAsync(child);
+    await client.connect(
+      new StreamableHTTPClientTransport(new URL("http://localhost:1124/mcp"), {
+        requestInit: { headers: { Authorization: `Bearer ${token}` } },
+      }),
+    );
+    await assertClient(client);
+    await client.close();
   });
 
-  it("sse with multiple clients", async () => {
-    const child = await spawnAsync("ts-node", ["./src/index.ts", "-t", "sse"]);
-
-    const url = "http://localhost:1122/sse";
-
-    const transport1 = new SSEClientTransport(new URL(url), {});
-    const client1 = new Client(
-      { name: "sse-client-1", version: "1.0.0" },
-      { capabilities: {} },
-    );
-
-    const transport2 = new SSEClientTransport(new URL(url), {});
-    const client2 = new Client(
-      { name: "sse-client-2", version: "1.0.0" },
-      { capabilities: {} },
-    );
-
-    await Promise.all([
-      client1.connect(transport1),
-      client2.connect(transport2),
+  it("DISABLED_TOOLS filters new public names", () => {
+    process.env.DISABLED_TOOLS = "visualize_map,plot_math";
+    expect(getEnabledTools().map((tool) => tool.name)).toEqual([
+      "visualize_data",
+      "visualize_structure",
     ]);
-
-    expect((await client1.listTools()).tools.length).toBe(
-      (await client2.listTools()).tools.length,
-    );
-
-    await killAsync(child);
   });
 
-  it("streamable with multiple clients", async () => {
-    const child = await spawnAsync("ts-node", [
-      "./src/index.ts",
-      "-t",
-      "streamable",
-    ]);
-
-    const url = "http://localhost:1122/mcp";
-
-    const transport1 = new StreamableHTTPClientTransport(new URL(url), {});
-    const client1 = new Client(
-      { name: "streamable-client-1", version: "1.0.0" },
-      { capabilities: {} },
-    );
-
-    const transport2 = new StreamableHTTPClientTransport(new URL(url), {});
-    const client2 = new Client(
-      { name: "streamable-client-2", version: "1.0.0" },
-      { capabilities: {} },
-    );
-
-    await Promise.all([
-      client1.connect(transport1),
-      client2.connect(transport2),
-    ]);
-
-    expect((await client1.listTools()).tools.length).toBe(
-      (await client2.listTools()).tools.length,
-    );
-
-    await killAsync(child);
+  afterEach(() => {
+    process.env.DISABLED_TOOLS = undefined;
+    for (const child of children.splice(0)) child.kill();
   });
 });

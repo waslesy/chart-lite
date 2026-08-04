@@ -1,287 +1,239 @@
-# MCP Server Chart 
+# chart-lite
 
-A Model Context Protocol server for generating charts using [AntV](https://github.com/antvis/). We can use this mcp server for _chart generation_ and _data analysis_.
+`chart-lite` is a lightweight rework of [antvis/mcp-server-chart](https://github.com/antvis/mcp-server-chart). It retains all 27 original visualization types but replaces 27 separate MCP tools with four concise, dynamically routed tools. It also adds local two-dimensional mathematical plotting and offline overseas maps.
 
-![](https://badge.mcpx.dev?type=server "MCP Server") [![build](https://github.com/antvis/mcp-server-chart/actions/workflows/build.yml/badge.svg)](https://github.com/antvis/mcp-server-chart/actions/workflows/build.yml) [![npm Version](https://img.shields.io/npm/v/@antv/mcp-server-chart.svg)](https://www.npmjs.com/package/@antv/mcp-server-chart) [![npm License](https://img.shields.io/npm/l/@antv/mcp-server-chart.svg)](https://www.npmjs.com/package/@antv/mcp-server-chart) [![codecov](https://codecov.io/gh/antvis/mcp-server-chart/graph/badge.svg?token=7R98VGO5GL)](https://codecov.io/gh/antvis/mcp-server-chart) [![smithery installations badge](https://smithery.ai/badge/antvis/mcp-server-chart)](https://smithery.ai/servers/antvis/mcp-server-chart) ![Visitors](https://hitscounter.dev/api/hit?url=https://github.com/antvis/mcp-server-chart&label=Visitors&icon=graph-up&color=%23dc3545&message=&style=flat&tz=UTC)
+This is an independent community project, not an AntV official release.
 
-<img width="768" alt="mcp-server-chart technical digram" src="https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*XVH-Srg-b9UAAAAAgGAAAAgAemJ7AQ/fmt.avif" />
+## Why four tools?
 
-This is a TypeScript-based MCP server that provides chart generation capabilities. It allows you to create various types of charts through MCP tools. You can also use it in [Dify](https://marketplace.dify.ai/plugins/antv/visualization).
+Mounting 27 separately described tools consumed substantial model context before any visualization call. chart-lite groups capabilities by intent, normalizes public inputs, and routes them to the existing renderers. The complete `tools/list` definition fell from **14,806** to **1,395 DeepSeek V3 tokens** (90.6% lower), while all 27 visualization types remain available.
 
-## 📋 Table of Contents
+| Tool | Types or modes |
+| --- | --- |
+| `visualize_data` | `area`, `bar`, `boxplot`, `column`, `dual_axes`, `funnel`, `histogram`, `line`, `liquid`, `pie`, `radar`, `scatter`, `treemap`, `violin`, `waterfall`, `word_cloud`, `spreadsheet` |
+| `visualize_structure` | `fishbone`, `flow`, `mind_map`, `network`, `organization`, `sankey`, `venn` |
+| `visualize_map` | `district`, `pin`, `path` for `china` or `overseas` |
+| `plot_math` | `explicit`, `parametric`, `polar`, `implicit` |
 
-- [✨ Features](#-features)
-- [🤖 Usage](#-usage)
-- [🎨 Skill Usage](#-skill-usage)
-- [🚰 Run with SSE or Streamable transport](#-run-with-sse-or-streamable-transport)
-- [🎮 CLI Options](#-cli-options)
-- [⚙️ Environment Variables](#%EF%B8%8F-environment-variables)
-  - [VIS_REQUEST_SERVER](#-private-deployment)
-  - [SERVICE_ID](#%EF%B8%8F-generate-records)
-  - [DISABLED_TOOLS](#%EF%B8%8F-tool-filtering)
-- [📠 Private Deployment](#-private-deployment)
-- [🗺️ Generate Records](#%EF%B8%8F-generate-records)
-- [🎛️ Tool Filtering](#%EF%B8%8F-tool-filtering)
-- [🔨 Development](#-development)
-- [📄 License](#-license)
-
-## ✨ Features
-
-Now 26+ charts supported.
-
-<img width="768" alt="mcp-server-chart preview" src="https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*IyIRQIQHyKYAAAAAgCAAAAgAemJ7AQ/fmt.avif" />
-
-1. `generate_area_chart`: Generate an `area` chart, used to display the trend of data under a continuous independent variable, allowing observation of overall data trends.
-1. `generate_bar_chart`: Generate a `bar` chart, used to compare values across different categories, suitable for horizontal comparisons.
-1. `generate_boxplot_chart`: Generate a `boxplot`, used to display the distribution of data, including the median, quartiles, and outliers.
-1. `generate_column_chart`: Generate a `column` chart, used to compare values across different categories, suitable for vertical comparisons.
-1. `generate_district_map` - Generate a `district-map`, used to show administrative divisions and data distribution.
-1. `generate_dual_axes_chart`: Generate a `dual-axes` chart, used to display the relationship between two variables with different units or ranges.
-1. `generate_fishbone_diagram`: Generate a `fishbone` diagram, also known as an Ishikawa diagram, used to identify and display the root causes of a problem.
-1. `generate_flow_diagram`: Generate a `flowchart`, used to display the steps and sequence of a process.
-1. `generate_funnel_chart`: Generate a `funnel` chart, used to display data loss at different stages.
-1. `generate_histogram_chart`: Generate a `histogram`, used to display the distribution of data by dividing it into intervals and counting the number of data points in each interval.
-1. `generate_line_chart`: Generate a `line` chart, used to display the trend of data over time or another continuous variable.
-1. `generate_liquid_chart`: Generate a `liquid` chart, used to display the proportion of data, visually representing percentages in the form of water-filled spheres.
-1. `generate_mind_map`: Generate a `mind-map`, used to display thought processes and hierarchical information.
-1. `generate_network_graph`: Generate a `network` graph, used to display relationships and connections between nodes.
-1. `generate_organization_chart`: Generate an `organizational` chart, used to display the structure of an organization and personnel relationships.
-1. `generate_path_map` - Generate a `path-map`, used to display route planning results for POIs.
-1. `generate_pie_chart`: Generate a `pie` chart, used to display the proportion of data, dividing it into parts represented by sectors showing the percentage of each part.
-1. `generate_pin_map` - Generate a `pin-map`, used to show the distribution of POIs.
-1. `generate_radar_chart`: Generate a `radar` chart, used to display multi-dimensional data comprehensively, showing multiple dimensions in a radar-like format.
-1. `generate_sankey_chart`: Generate a `sankey` chart, used to display data flow and volume, representing the movement of data between different nodes in a Sankey-style format.
-1. `generate_scatter_chart`: Generate a `scatter` plot, used to display the relationship between two variables, showing data points as scattered dots on a coordinate system.
-1. `generate_treemap_chart`: Generate a `treemap`, used to display hierarchical data, showing data in rectangular forms where the size of rectangles represents the value of the data.
-1. `generate_venn_chart`: Generate a `venn` diagram, used to display relationships between sets, including intersections, unions, and differences.
-1. `generate_violin_chart`: Generate a `violin` plot, used to display the distribution of data, combining features of boxplots and density plots to provide a more detailed view of the data distribution.
-1. `generate_word_cloud_chart`: Generate a `word-cloud`, used to display the frequency of words in textual data, with font sizes indicating the frequency of each word.
-1. `generate_spreadsheet`: Generate a `spreadsheet` or pivot table for displaying tabular data. When 'rows' or 'values' fields are provided, it renders as a pivot table (cross-tabulation); otherwise, it renders as a regular table.
-
-> [!NOTE]
-> The above geographic visualization chart generation tool uses [AMap service](https://lbs.amap.com/) and currently only supports map generation within China.
-
-## 🤖 Usage
-
-To use with `Desktop APP`, such as Claude, VSCode, [Cline](https://cline.bot/mcp-marketplace), Cherry Studio, Cursor, and so on, add the MCP server config below. On Mac system:
-
-```json
-{
-  "mcpServers": {
-    "mcp-server-chart": {
-      "command": "npx",
-      "args": ["-y", "@antv/mcp-server-chart"]
-    }
-  }
-}
-```
-
-On Window system:
-
-```json
-{
-  "mcpServers": {
-    "mcp-server-chart": {
-      "command": "cmd",
-      "args": ["/c", "npx", "-y", "@antv/mcp-server-chart"]
-    }
-  }
-}
-```
-
-Also, you can use it on [aliyun](https://bailian.console.aliyun.com/?tab=mcp#/mcp-market/detail/antv-visualization-chart), [modelscope](https://www.modelscope.cn/mcp/servers/@antvis/mcp-server-chart), [glama.ai](https://glama.ai/mcp/servers/@antvis/mcp-server-chart), [smithery.ai](https://smithery.ai/servers/@antvis/mcp-server-chart) or others with HTTP, SSE Protocol.
-
-## 🎨 Skill Usage
-
-If you are using an AI IDE with skill support (like **Claude Code**), you can use the `chart-visualization` skill to automatically select the best chart type and generate visualizations.
-
-You can add the skill from [https://github.com/antvis/chart-visualization-skills](https://github.com/antvis/chart-visualization-skills) using:
-
-```bash
-npx skills add antvis/chart-visualization-skills
-```
-
-Then provide your data or describe the visualization you want. The skill will intelligently choose from 25+ chart types and generate the chart for you.
-
-## 🚰 Run with SSE or Streamable transport
-
-### Run directly
-
-Install the package globally.
-
-```bash
-npm install -g @antv/mcp-server-chart
-```
-
-Run the server with your preferred transport option:
-
-```bash
-# For SSE transport (default endpoint: /sse)
-mcp-server-chart --transport sse
-
-# For Streamable transport with custom endpoint
-mcp-server-chart --transport streamable
-```
-
-Then you can access the server at:
-
-- SSE transport: `http://localhost:1122/sse`
-- Streamable transport: `http://localhost:1122/mcp`
-
-### Docker deploy
-
-Enter the docker directory.
-
-```bash
-cd docker
-```
-
-Deploy using docker-compose.
-
-```bash
-docker compose up -d
-```
-
-Then you can access the server at:
-
-- SSE transport: `http://localhost:1123/sse`
-- Streamable transport: `http://localhost:1122/mcp`
-
-## 🎮 CLI Options
-
-You can also use the following CLI options when running the MCP server. Command options by run cli with `-H`.
-
-```plain
-MCP Server Chart CLI
-
-Options:
-  --transport, -t  Specify the transport protocol: "stdio", "sse", or "streamable" (default: "stdio")
-  --host, -h       Specify the host for SSE or streamable transport (default: localhost)
-  --port, -p       Specify the port for SSE or streamable transport (default: 1122)
-  --endpoint, -e   Specify the endpoint for the transport:
-                   - For SSE: default is "/sse"
-                   - For streamable: default is "/mcp"
-  --help, -H       Show this help message
-```
-
-## ⚙️ Environment Variables
-
-| Variable             | Description                                                | Default                                      | Example                                       |
-| -------------------- | :--------------------------------------------------------- | -------------------------------------------- | --------------------------------------------- |
-| `VIS_REQUEST_SERVER` | Custom chart generation service URL for private deployment | `https://antv-studio.alipay.com/api/gpt-vis` | `https://your-server.com/api/chart`           |
-| `SERVICE_ID`         | Service identifier for chart generation records            | -                                            | `your-service-id-123`                         |
-| `DISABLED_TOOLS`     | Comma-separated list of tool names to disable              | -                                            | `generate_fishbone_diagram,generate_mind_map` |
-
-### 📠 Private Deployment
-
-`MCP Server Chart` provides a free chart generation service by default. For users with a need for private deployment, they can try using `VIS_REQUEST_SERVER` to customize their own chart generation service.
-
-```json
-{
-  "mcpServers": {
-    "mcp-server-chart": {
-      "command": "npx",
-      "args": ["-y", "@antv/mcp-server-chart"],
-      "env": {
-        "VIS_REQUEST_SERVER": "<YOUR_VIS_REQUEST_SERVER>"
-      }
-    }
-  }
-}
-```
-
-You can use AntV's project [GPT-Vis-SSR](https://github.com/antvis/GPT-Vis/tree/main/bindings/gpt-vis-ssr) to deploy an HTTP service in a private environment, and then pass the URL address through env `VIS_REQUEST_SERVER`.
-
-- **Method**: `POST`
-- **Parameter**: Which will be passed to `GPT-Vis-SSR` for rendering. Such as, `{ "type": "line", "data": [{ "time": "2025-05", "value": 512 }, { "time": "2025-06", "value": 1024 }] }`.
-- **Return**: The return object of HTTP service.
-  - **success**: `boolean` Whether generate chart image successfully.
-  - **resultObj**: `string` The chart image url.
-  - **errorMessage**: `string` When `success = false`, return the error message.
-
-> [!NOTE]
-> The private deployment solution currently does not support geographic visualization chart generation include 3 tools: `geographic-district-map`, `geographic-path-map`, `geographic-pin-map`.
-
-### 🗺️ Generate Records
-
-By default, users are required to save the results themselves, but we also provide a service for viewing the chart generation records, which requires users to generate a service identifier for themselves and configure it.
-
-Use Alipay to scan and open the mini program to generate a personal service identifier (click the "My" menu below, enter the "My Services" page, click the "Generate" button, and click the "Copy" button after success):
-
-<img alt="my service identifier website" width="240" src="https://mdn.alipayobjects.com/huamei_dxq8v0/afts/img/dASoTLt6EywAAAAARqAAAAgADu43AQFr/fmt.webp" />
-
-Next, you need to add the `SERVICE_ID` environment variable to the MCP server configuration. For example, the configuration for Mac is as follows (for Windows systems, just add the `env` variable):
-
-```json
-{
-  "mcpServers": {
-    "AntV Map": {
-      "command": "npx",
-      "args": ["-y", "@antv/mcp-server-chart"],
-      "env": {
-        "SERVICE_ID": "***********************************"
-      }
-    }
-  }
-}
-```
-
-After updating the MCP Server configuration, you need to restart your AI client application and check again whether you have started and connected to the MCP Server successfully. Then you can try to generate the map again. After the generation is successful, you can go to the "My Map" page of the mini program to view your map generation records.
-
-<img alt="my map records website" width="240" src="https://mdn.alipayobjects.com/huamei_dxq8v0/afts/img/RacFR7emR3QAAAAAUkAAAAgADu43AQFr/original" />
-
-### 🎛️ Tool Filtering
-
-You can disable specific chart generation tools using the `DISABLED_TOOLS` environment variable. This is useful when certain tools have compatibility issues with your MCP client or when you want to limit the available functionality.
-
-```json
-{
-  "mcpServers": {
-    "mcp-server-chart": {
-      "command": "npx",
-      "args": ["-y", "@antv/mcp-server-chart"],
-      "env": {
-        "DISABLED_TOOLS": "generate_fishbone_diagram,generate_mind_map"
-      }
-    }
-  }
-}
-```
-
-**Available tool names for filtering** See the [✨ Features](#-features).
-
-## 🔨 Development
-
-Install dependencies:
+## Install
 
 ```bash
 npm install
-```
-
-Build the server:
-
-```bash
 npm run build
 ```
 
-Start the MCP server:
+The package is named `chart-lite-mcp` to avoid suggesting that it is the official `@antv/mcp-server-chart` package. It is not published by this repository; use a local checkout or an explicit package release when available.
 
-```bash
-npm run start
+### stdio MCP configuration
+
+Point an MCP client at a built checkout:
+
+```json
+{
+  "mcpServers": {
+    "chart-lite": {
+      "command": "node",
+      "args": ["/absolute/path/to/chart-lite/build/index.js"]
+    }
+  }
+}
 ```
 
-Start the MCP server with SSE transport:
+### SSE and Streamable HTTP
 
 ```bash
-node build/index.js -t sse
+node build/index.js --transport sse --port 1122
+node build/index.js --transport streamable --port 1122
 ```
 
-Start the MCP server with Streamable transport:
+SSE is served at `/sse`; Streamable HTTP is served at `/mcp`.
+
+### Cloud Streamable HTTP
+
+Copy the committed template to a local `.env`, replace the placeholder token, and keep that file private. `.env` is excluded from Git; `.env.example` is the reference configuration. Generate a suitable token with `openssl rand -hex 32`.
 
 ```bash
-node build/index.js -t streamable
+node --env-file=.env build/index.js --transport streamable --host 0.0.0.0 --port 1122 --endpoint /mcp
 ```
 
-## 📄 License
+Command-line `--host`, `--port`, and `--endpoint` values take precedence over `HOST`, `PORT`, and `ENDPOINT` in the environment. Configure a Streamable HTTP client as follows:
 
-MIT@[AntV](https://github.com/antvis).
+```json
+{
+  "mcpServers": {
+    "chart-lite": {
+      "url": "http://服务器IP:1122/mcp",
+      "headers": {
+        "Authorization": "Bearer 与服务器一致的令牌"
+      }
+    }
+  }
+}
+```
+
+`MCP_BEARER_TOKEN` limits access to the MCP service only. Leave it unset for local unauthenticated HTTP use; when it is set, both SSE and Streamable HTTP require the `Authorization: Bearer <token>` header. stdio is unaffected. Chart and map data sources themselves do not require an API key.
+
+## Tool inputs
+
+Every visualization tool accepts a `type`, `data`, optional `title`, and optional `options`. Defaults such as dimensions, palette, and theme remain server-side. `plot_math` uses `mode`, `expressions`, optional `domain`/`range`, `title`, and `options`.
+
+### `visualize_data`
+
+Use `line` and `area` for trends; `bar` and `column` for category comparison; `pie` and `liquid` for part-to-whole; `scatter` for numeric relationships; `histogram`, `boxplot`, and `violin` for distributions; `radar`, `funnel`, `waterfall`, `dual_axes`, `treemap`, `word_cloud`, and `spreadsheet` for their respective structures.
+
+Category-based types (`area`, `bar`, `column`, `funnel`, `line`, `pie`, `radar`, `waterfall`, `word_cloud`) share this shape:
+
+```json
+{
+  "type": "line",
+  "data": [
+    { "category": "2024", "value": 91, "series": "Sales" },
+    { "category": "2025", "value": 99, "series": "Sales" }
+  ],
+  "title": "Annual sales"
+}
+```
+
+Scatter points use `{ "x": number, "y": number, "series"?: string }`; distribution observations use `{ "value": number, "category"?: string, "series"?: string }`.
+
+```json
+{
+  "type": "dual_axes",
+  "data": {
+    "categories": ["2024", "2025"],
+    "series": [
+      { "type": "column", "values": [91, 99], "y_label": "Sales" },
+      { "type": "line", "values": [0.05, 0.06], "y_label": "Margin" }
+    ]
+  }
+}
+```
+
+`liquid` uses `{ "percent": 0.72 }`; `treemap` uses a `{ name, value, children? }` hierarchy; `spreadsheet` uses `{ rows, row_fields?, column_fields?, value_fields? }`.
+
+### `visualize_structure`
+
+`flow`, `network`, and `sankey` use nodes and edges. IDs must be unique and edges must reference them; Sankey edge values must be non-negative.
+
+```json
+{
+  "type": "flow",
+  "data": {
+    "nodes": [{ "id": "start", "label": "Start" }, { "id": "finish", "label": "Finish" }],
+    "edges": [{ "source": "start", "target": "finish", "label": "Run" }]
+  }
+}
+```
+
+`fishbone`, `mind_map`, and `organization` use `{ "label": string, "children"?: [] }` trees with unique labels. `venn` uses `[{ "sets": ["A", "B"], "value": 3, "label"?: string }]`.
+
+### `visualize_map`
+
+Set `region` to `china` (default) or `overseas`.
+
+China maps preserve the existing remote renderer. Use unambiguous Chinese place names such as `杭州西湖`; a path is an ordered array of place names.
+
+```json
+{ "type": "pin", "region": "china", "data": ["杭州西湖", "杭州灵隐寺"], "title": "Hangzhou" }
+```
+
+Overseas maps are local SVG renders: no account, tile service, or API key is required. Overseas `pin` and `path` **must provide longitude and latitude**; place-name geocoding is intentionally unavailable.
+
+```json
+{
+  "type": "pin",
+  "region": "overseas",
+  "data": [{ "name": "Tokyo Tower", "longitude": 139.7454, "latitude": 35.6586 }]
+}
+```
+
+```json
+{
+  "type": "path",
+  "region": "overseas",
+  "data": [[
+    { "longitude": 139.7671, "latitude": 35.6812 },
+    { "longitude": 139.7454, "latitude": 35.6586 }
+  ]]
+}
+```
+
+Overseas `district` uses an ISO 3166-1 alpha-3 `country`, `admin_level`, and values keyed by stable `code` or canonical `name`. `ADM0` is globally available. `ADM1` and `ADM2` require a country data pack; the compact bundle currently includes `JPN`.
+
+```json
+{
+  "type": "district",
+  "region": "overseas",
+  "data": {
+    "country": "JPN",
+    "admin_level": "ADM1",
+    "values": [{ "code": "JP-13", "value": 100 }]
+  }
+}
+```
+
+Install additional country packs when developing from source:
+
+```bash
+python scripts/fetch-overseas-data.py --country FRA --levels ADM1
+```
+
+### `plot_math`
+
+Math plots are local numeric SVG renders, not symbolic algebra. The expression parser permits bounded arithmetic and documented numeric functions only; it never executes JavaScript.
+
+```json
+{ "mode": "explicit", "expressions": ["sin(x) / x", "cos(x)"], "domain": { "x": [-20, 20] } }
+```
+
+```json
+{ "mode": "parametric", "expressions": ["x=cos(t); y=sin(t)"], "domain": { "t": [0, "2*pi"] } }
+```
+
+```json
+{ "mode": "polar", "expressions": ["r=1+2*cos(theta)"], "domain": { "theta": [0, "2*pi"] } }
+```
+
+```json
+{ "mode": "implicit", "expressions": ["x^2+y^2=25"], "domain": { "x": [-6, 6], "y": [-6, 6] } }
+```
+
+Adaptive sampling, discontinuity splitting, equal numeric axis scale, and Marching Squares prevent common false joins at asymptotes. Expressions, AST size, samples, grids, time, and output size are capped.
+
+## Environment
+
+| Variable | Purpose |
+| --- | --- |
+| `VIS_REQUEST_SERVER` | Override the AntV-compatible remote renderer used for regular charts and China maps. |
+| `SERVICE_ID` | Optional existing identifier sent to the remote map service. Keep real values out of source control. |
+| `DISABLED_TOOLS` | Comma-separated public tools to hide, for example `visualize_map,plot_math`. |
+| `HOST`, `PORT`, `ENDPOINT` | Optional HTTP/SSE listen defaults. Command-line arguments take precedence. |
+| `MCP_BEARER_TOKEN` | Optional bearer token required by SSE and Streamable HTTP; never commit a real value. |
+
+## Migration from `generate_*`
+
+The old 27 `generate_*` tools are not exposed by default. Choose the corresponding family tool and pass the visualization kind through `type`: for example, `generate_line_chart` becomes `visualize_data` with `type: "line"`; `generate_sankey_chart` becomes `visualize_structure` with `type: "sankey"`; and map tools become `visualize_map`. Use the unified public data shapes above instead of historical renderer field names.
+
+## Verification
+
+```bash
+npm run build
+npm test -- --run
+npx biome ci .
+npm pack --dry-run --ignore-scripts
+```
+
+The automated suite covers the four-tool list, all 27 dynamic routes, adapters, transports, maps, expression safety, and math discontinuities. The final real-image smoke run passed **40/40** cases. Its images, HTML index, and JSON/Markdown report are retained in [`reports/local-image-smoke/`](reports/local-image-smoke/). The complete before/after tool definitions and methodology are retained in [`reports/token-comparison.md`](reports/token-comparison.md).
+
+## Known limits
+
+- Regular charts and China maps use an AntV-compatible rendering endpoint; overseas maps and math plots do not.
+- China POI names are resolver-dependent. Overseas pins and paths require explicit coordinates.
+- Overseas `ADM1`/`ADM2` coverage is limited to installed country packs (only Japan is bundled).
+- Math plotting is intentionally two-dimensional and numeric: it does not implement CAS features, 3D surfaces, differential-equation solving, or vector fields.
+
+## Attribution and license
+
+This repository is a refactor of [antvis/mcp-server-chart](https://github.com/antvis/mcp-server-chart); its MIT license and AntV copyright notice are retained in [LICENSE](LICENSE).
+
+Overseas `ADM0` and city data are derived from Natural Earth and are Public Domain. `ADM1`/`ADM2` packs use geoBoundaries gbOpen under CC BY 4.0 with required attribution: William & Mary geoLab; Runfola et al. (2020). Exact versions, URLs, hashes, and source metadata are in [`src/data/overseas/manifest.json`](src/data/overseas/manifest.json).

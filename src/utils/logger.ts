@@ -1,7 +1,7 @@
 /**
  * Unified logger for consistent logging across the application
  */
-const prefix = "[MCP-Server-Chart]";
+const prefix = "[chart-lite]";
 
 /**
  * Indicates if the logger is in stdio mode.
