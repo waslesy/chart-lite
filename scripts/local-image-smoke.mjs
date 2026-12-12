@@ -235,7 +235,7 @@ const cases = [
       data: {
         country: "JPN",
         admin_level: "ADM2",
-        values: [{ code: "22064153B77932337401071", value: 12 }],
+        values: [{ code: "13101", value: 12 }],
       },
     },
     remote: false,
@@ -471,11 +471,11 @@ function visualChecks(buffer, testCase) {
     testCase.name === "visualize-map-overseas-jpn-adm2"
   ) {
     if (
-      !text.includes("© OpenStreetMap contributors") ||
-      !text.includes("openstreetmap.org/copyright")
+      !text.includes("Japan MLIT N03") ||
+      !text.includes("nlftp.mlit.go.jp")
     )
       throw new Error("Japanese boundary SVG is missing source attribution");
-    checks.push("OpenStreetMap attribution visible in SVG");
+    checks.push("MLIT source attribution visible in SVG");
   }
   if (testCase.name === "plot-math-parametric-circle")
     checks.push(

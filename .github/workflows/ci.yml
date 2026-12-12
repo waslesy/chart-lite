@@ -1,7 +1,7 @@
 name: CI
 on:
   push:
-    branches: [main, chore/open-source-readiness]
+    branches: [main, fix/japan-open-data]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -50,24 +50,3 @@ jobs:
             -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo \
             -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.24.3 \
             git --redact=100 --log-opts="--all --full-history -m" /repo
-
-  boundary-license-audit:
-    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/chore/open-source-readiness'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Verify original pinned Japanese boundary metadata
-        run: |
-          python - <<'PY'
-          import hashlib, json, urllib.request
-          for level, sha in [
-              ('ADM1', '56d814a3322674565564047d04f371d136c18e319054ee2840963d90aef016d7'),
-              ('ADM2', '292087a9608c34243c8a64f21575866b76a3343d14c36270741610ed2c84904d'),
-          ]:
-              url = f'https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/9469f09/releaseData/gbOpen/JPN/{level}/geoBoundaries-JPN-{level}-metaData.json'
-              with urllib.request.urlopen(url, timeout=30) as response:
-                  data = response.read()
-              if hashlib.sha256(data).hexdigest() != sha:
-                  raise SystemExit(f'{level}: metadata checksum mismatch')
-              print(level, json.dumps(json.loads(data), ensure_ascii=False))
-          PY

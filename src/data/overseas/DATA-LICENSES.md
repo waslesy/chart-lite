@@ -3,13 +3,12 @@
 The MIT software license does not override the licenses of the bundled datasets.
 
 - Natural Earth: Public Domain, https://www.naturalearthdata.com/about/terms-of-use/.
-- Japan ADM1: Open Data Commons Open Database License 1.0 (ODbL), https://opendatacommons.org/licenses/odbl/1-0/.
-- Japan ADM2: the pinned geoBoundaries metadata declares Creative Commons Attribution-ShareAlike 2.0, https://creativecommons.org/licenses/by-sa/2.0/. It also identifies OpenStreetMap/Wambacher data from 2017 and links to the OpenStreetMap copyright page. That source is ODbL; resolve the discrepancy with the provider before public redistribution of ADM2.
+- Japan ADM1 and ADM2: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Source: [Japan MLIT N03 administrative areas (2021)](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2021.html); [MLIT government-standard terms](https://nlftp.mlit.go.jp/ksj/other/agreement_01.html) expressly permit reproduction, adaptation and commercial reuse and are compatible with CC BY 4.0. Original survey approval: R2JHf 450.
+- Intermediate source: [SmartNews Media Research Institute, 1% simplified 2021 boundaries](https://github.com/smartnews-smri/japan-topography/tree/b403e71eb97f1fdf32f63d16bd485129f703855e/data/municipality/geojson/s0010); its README permits commercial and noncommercial use with the original MLIT credit. chart-lite further reduces geometry and normalizes properties. The exact source revision and blob SHA are recorded in manifest.json.
+- Other optional geoBoundaries packs retain their individual source licenses.
 
-Japan datasets: © OpenStreetMap contributors, https://www.openstreetmap.org/copyright; Wambacher; geoBoundaries, William & Mary geoLab; Runfola et al. (2020), https://doi.org/10.1371/journal.pone.0231866. chart-lite simplifies geometry and selects/renames properties. The compact boundary databases retain applicable source terms; the exact source URLs, license metadata URLs and verified metadata SHA-256 values are recorded in manifest.json.
+Attribution: 「国土数値情報（行政区域データ）」（国土交通省）（https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2021.html）を加工して作成。 Japan MLIT N03 (2021), simplified by SmartNews Media Research Institute and chart-lite. Use for illustrative charts, not surveying or authoritative boundary determination. Some boundaries are provisional.
 
-The historical metadata is from geoBoundaries commit 9469f09, build Dec 12, 2023. Do not infer a country's license from the gbOpen collection name.
+Japan: 47 prefectures and 1,747 coded municipality features (including designated cities and special wards; four uncoded areas are excluded). ADM2 uses official five-digit municipality codes.
 
-## Japan ADM2 provenance discrepancy
-
-The OpenStreetMap Foundation states that extracts after September 2012 are licensed under ODbL 1.0 (https://osmfoundation.org/wiki/Licence). The geoBoundaries project also recorded ODbL 1.0 for its earlier Japan ADM2 release with the same 2017 reference year and OpenStreetMap/Wambacher source (https://github.com/wmgeolab/geoBoundaries/issues/10). These are strong evidence of an upstream metadata error, not a confirmation for the exact 2023 snapshot. Do not treat the dataset as MIT or CC BY 4.0; retain the original metadata and attribution, and obtain upstream clarification before distributing the disputed data or making the historical repository public.
+Historical releases contained an ADM2 dataset with conflicting license metadata. It is no longer in the current data tree; do not publicly expose historical copies before resolving their redistribution status.

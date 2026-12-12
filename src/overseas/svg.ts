@@ -729,12 +729,18 @@ export function renderOverseasMap(input: OverseasMapInput) {
   );
   const attribution = getAttribution(datasetFiles);
   const hasOsm = attribution.some((credit) => credit.includes("OpenStreetMap"));
-  const svg = hasOsm
+  const hasMlit = attribution.some((credit) => credit.includes("Japan MLIT N03"));
+  const svg = hasMlit
     ? renderedSvg.replace(
         "</svg>",
-        `<text x="8" y="${height - 5}" font-size="10" fill="#374151">${svgEscape("© OpenStreetMap contributors · geoBoundaries · openstreetmap.org/copyright")}</text></svg>`,
+        `<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2021.html"><text x="8" y="${height - 5}" font-size="10" fill="#374151">Japan MLIT N03 (2021) · processed by chart-lite</text></a></svg>`,
       )
-    : renderedSvg;
+    : hasOsm
+      ? renderedSvg.replace(
+          "</svg>",
+          `<text x="8" y="${height - 5}" font-size="10" fill="#374151">${svgEscape("© OpenStreetMap contributors · geoBoundaries · openstreetmap.org/copyright")}</text></svg>`,
+        )
+      : renderedSvg;
   if (!svg.startsWith("<svg") || /NaN|Infinity/.test(svg))
     throw new Error("overseas renderer produced invalid SVG");
   return {

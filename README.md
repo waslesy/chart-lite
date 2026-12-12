@@ -158,7 +158,7 @@ Overseas maps are local SVG renders: no account, tile service, or API key is req
 }
 ```
 
-Overseas `district` uses an ISO 3166-1 alpha-3 `country`, `admin_level`, and values keyed by stable `code` or canonical `name`. `ADM0` is globally available. `ADM1` and `ADM2` require a country data pack; the compact bundle currently includes `JPN`.
+Overseas `district` uses an ISO 3166-1 alpha-3 `country`, `admin_level`, and values keyed by stable `code` or canonical `name`. `ADM0` is globally available. `ADM1` and `ADM2` require a country data pack; the compact bundle currently includes `JPN`. Japan ADM1 retains ISO codes such as `JP-13`; ADM2 now uses official five-digit municipality codes such as `13101` (Chiyoda), not legacy geoBoundaries IDs. Designated-city wards are merged into their parent cities.
 
 ```json
 {
@@ -223,7 +223,7 @@ npx biome ci .
 npm pack --dry-run --ignore-scripts
 ```
 
-The automated suite covers the four-tool list, all 27 dynamic routes, adapters, transports, maps, expression safety, and math discontinuities. The final real-image smoke run passed **40/40** cases. These historical samples predate the source-license correction. CI regenerates local samples, checks visible OpenStreetMap attribution, and retains the updated report as a workflow artifact; use that artifact to refresh committed examples before public release. Its images, HTML index, and JSON/Markdown report are retained in [`reports/local-image-smoke/`](reports/local-image-smoke/). The complete before/after tool definitions and methodology are retained in [`reports/token-comparison.md`](reports/token-comparison.md).
+The automated suite covers the four-tool list, all 27 dynamic routes, adapters, transports, maps, expression safety, and math discontinuities. The historical real-image smoke run passed **40/40** cases. The two superseded Japanese boundary images have been removed from the retained historical report (38 remaining cases). CI regenerates local samples from the current data, checks visible MLIT attribution, and retains the updated report as a workflow artifact. Its images, HTML index, and JSON/Markdown report are retained in [`reports/local-image-smoke/`](reports/local-image-smoke/). The complete before/after tool definitions and methodology are retained in [`reports/token-comparison.md`](reports/token-comparison.md).
 
 ## Known limits
 
@@ -236,4 +236,4 @@ The automated suite covers the four-tool list, all 27 dynamic routes, adapters, 
 
 This repository is a refactor of [antvis/mcp-server-chart](https://github.com/antvis/mcp-server-chart); its MIT license and AntV copyright notice are retained in [LICENSE](LICENSE).
 
-Overseas `ADM0` and city data are derived from Natural Earth and are Public Domain. `ADM1`/`ADM2` packs use geoBoundaries gbOpen with source-specific licenses. The pinned Japanese ADM1 metadata specifies ODbL 1.0; ADM2 specifies CC BY-SA 2.0 but identifies a 2017 OpenStreetMap source, whose current terms are ODbL. Clarify the ADM2 upstream licensing discrepancy before public redistribution. See [data licenses and attribution](src/data/overseas/DATA-LICENSES.md) and [the manifest](src/data/overseas/manifest.json).
+Overseas `ADM0` and city data are derived from Natural Earth and are Public Domain. The bundled Japanese ADM1 and ADM2 maps use Japan MLIT N03 (2021) data under CC BY 4.0, simplified from the pinned SmartNews Media Research Institute dataset. Other country packs use geoBoundaries with their respective source licenses. See [data licenses and attribution](src/data/overseas/DATA-LICENSES.md) and [the manifest](src/data/overseas/manifest.json).

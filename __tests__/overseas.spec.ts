@@ -53,9 +53,8 @@ describe("offline overseas maps", () => {
         license: boundary.license,
       }),
     );
-    expect(result._meta.attribution.join(" ")).toContain(
-      "Open Data Commons Open Database License 1.0",
-    );
+    expect(result._meta.attribution.join(" ")).toContain("CC BY 4.0");
+    expect(svgOf(result)).toContain("Japan MLIT N03");
   });
 
   it("renders global ADM0 without an installed country pack", () => {
@@ -152,7 +151,7 @@ describe("offline overseas maps", () => {
     });
     expect(
       numeric._meta.datasets.some((dataset) =>
-        dataset.dataset.includes("geoBoundaries"),
+        dataset.dataset.includes("Japan MLIT N03"),
       ),
     ).toBe(true);
     expect(svgOf(numeric)).not.toMatch(/NaN|Infinity/);
@@ -166,9 +165,7 @@ describe("offline overseas maps", () => {
         values: [{ name: "Tokyo", value: "capital" }],
       },
     });
-    expect(categorical._meta.attribution.join(" ")).toContain(
-      "Open Data Commons Open Database License 1.0",
-    );
+    expect(categorical._meta.attribution.join(" ")).toContain("CC BY 4.0");
 
     const adm2 = renderOverseasMap({
       type: "district",
@@ -176,14 +173,14 @@ describe("offline overseas maps", () => {
       data: {
         country: "JPN",
         admin_level: "ADM2",
-        values: [{ code: "22064153B77932337401071", value: 12 }],
+        values: [{ code: "13101", value: 12 }],
       },
     });
     expect(adm2._meta.spec).toMatchObject({ data: { admin_level: "ADM2" } });
-    expect(adm2._meta.attribution.join(" ")).toContain(
-      "Creative Commons Attribution-ShareAlike 2.0",
-    );
-    expect(svgOf(adm2)).toContain("OpenStreetMap contributors");
+    expect(adm2._meta.attribution.join(" ")).toContain("CC BY 4.0");
+    expect(svgOf(adm2)).toContain("Japan MLIT N03");
+    expect(getBoundaryFeatures("JPN", "ADM1").features).toHaveLength(47);
+    expect(getBoundaryFeatures("JPN", "ADM2").features).toHaveLength(1747);
   });
 
   it("rejects ambiguous, missing, and invalid overseas inputs", () => {

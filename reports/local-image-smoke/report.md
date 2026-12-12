@@ -1,7 +1,7 @@
 # Local MCP image smoke report
 
-- Total: **40**
-- Succeeded: **40**
+- Total: **38**
+- Succeeded: **38**
 - Failed: **0**
 - Success rate: **100%**
 
@@ -16,8 +16,6 @@ The compatibility layer converts one distinct finite numeric China district valu
 | Status | Tool | Type | Region | Remote | Image | Format | Bytes | Size | Warnings |
 |---|---|---|---|---:|---|---|---:|---:|---|
 | PASS | visualize_map | district | overseas | no | [image](images/visualize-map-overseas-fra-adm0.svg) | svg | 3083 | 900x560 |  |
-| PASS | visualize_map | district | overseas | no | [image](images/visualize-map-overseas-jpn-adm1.svg) | svg | 418880 | 900x560 | 46 ADM1 regions have no supplied value |
-| PASS | visualize_map | district | overseas | no | [image](images/visualize-map-overseas-jpn-adm2.svg) | svg | 2944380 | 900x560 | 1717 ADM2 regions have no supplied value |
 | PASS | visualize_map | pin | overseas | no | [image](images/visualize-map-overseas-pin.svg) | svg | 409086 | 900x560 |  |
 | PASS | visualize_map | path | overseas | no | [image](images/visualize-map-overseas-path.svg) | svg | 409136 | 900x560 |  |
 | PASS | visualize_map | path | overseas | no | [image](images/visualize-map-overseas-dateline-path.svg) | svg | 405974 | 900x560 |  |

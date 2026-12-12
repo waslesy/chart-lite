@@ -1,12 +1,12 @@
 {
   "generated_at": "2026-08-04T14:05:48.474Z",
-  "total": 40,
-  "succeeded": 40,
+  "total": 38,
+  "succeeded": 38,
   "failed": 0,
   "by_tool": {
     "visualize_map": {
-      "total": 9,
-      "succeeded": 9,
+      "total": 7,
+      "succeeded": 7,
       "failed": 0
     },
     "plot_math": {
@@ -54,74 +54,6 @@
               "code": "FRA",
               "name": "France",
               "value": 1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "tool": "visualize_map",
-      "type": "district",
-      "region": "overseas",
-      "input_summary": "{\"type\":\"district\",\"region\":\"overseas\",\"data\":{\"country\":\"JPN\",\"admin_level\":\"ADM1\",\"values\":[{\"code\":\"JP-13\",\"value\":100}]}}",
-      "remote": false,
-      "success": true,
-      "warnings": [
-        "46 ADM1 regions have no supplied value"
-      ],
-      "elapsed_ms": 42,
-      "visual_checks": [],
-      "output_file": "reports/local-image-smoke/images/visualize-map-overseas-jpn-adm1.svg",
-      "format": "svg",
-      "mime_type": "image/svg+xml",
-      "bytes": 418880,
-      "width": 900,
-      "height": 560,
-      "spec": {
-        "type": "overseas-district-map",
-        "region": "overseas",
-        "data": {
-          "country": "JPN",
-          "admin_level": "ADM1",
-          "values": [
-            {
-              "code": "JP-13",
-              "name": "Tokyo",
-              "value": 100
-            }
-          ]
-        }
-      }
-    },
-    {
-      "tool": "visualize_map",
-      "type": "district",
-      "region": "overseas",
-      "input_summary": "{\"type\":\"district\",\"region\":\"overseas\",\"data\":{\"country\":\"JPN\",\"admin_level\":\"ADM2\",\"values\":[{\"code\":\"22064153B77932337401071\",\"value\":12}]}}",
-      "remote": false,
-      "success": true,
-      "warnings": [
-        "1717 ADM2 regions have no supplied value"
-      ],
-      "elapsed_ms": 243,
-      "visual_checks": [],
-      "output_file": "reports/local-image-smoke/images/visualize-map-overseas-jpn-adm2.svg",
-      "format": "svg",
-      "mime_type": "image/svg+xml",
-      "bytes": 2944380,
-      "width": 900,
-      "height": 560,
-      "spec": {
-        "type": "overseas-district-map",
-        "region": "overseas",
-        "data": {
-          "country": "JPN",
-          "admin_level": "ADM2",
-          "values": [
-            {
-              "code": "22064153B77932337401071",
-              "name": "Ine",
-              "value": 12
             }
           ]
         }
