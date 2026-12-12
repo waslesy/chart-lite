@@ -8,6 +8,7 @@ usable. No account, API key, or runtime network access is required.
 from __future__ import annotations
 
 import argparse
+import re
 import hashlib
 import json
 import math
@@ -40,6 +41,28 @@ def fetch_json(url: str) -> dict[str, Any]:
     )
     with urllib.request.urlopen(request, timeout=180) as response:
         return json.load(response)
+
+
+def boundary_metadata(country: str, level: str) -> dict[str, str]:
+    url = f"{GEOBOUNDARIES_BASE}/{country}/{level}/geoBoundaries-{country}-{level}-metaData.json"
+    metadata = fetch_json(url)
+    license_name = str(metadata.get("boundaryLicense") or "").strip()
+    source = str(metadata.get("boundarySource") or "").strip()
+    license_source = str(metadata.get("licenseSource") or "").strip()
+    if not license_name or not source or not license_source:
+        raise ValueError(f"{country} {level}: missing source license metadata")
+    license_source = re.sub(r"^https//", "https://", license_source)
+    attribution = f"{source}; geoBoundaries (William & Mary geoLab; Runfola et al., 2020); geometry simplified by chart-lite"
+    if "openstreetmap" in source.lower():
+        attribution = "© OpenStreetMap contributors; " + attribution
+    return {
+        "license": license_name,
+        "boundary_source": source,
+        "license_source": license_source,
+        "metadata_url": url,
+        "boundary_id": str(metadata.get("boundaryID") or ""),
+        "attribution": attribution,
+    }
 
 
 def compact_geometry(geometry: dict[str, Any], max_points: int = 320) -> dict[str, Any]:
@@ -243,6 +266,7 @@ def main() -> None:
             packs.setdefault(country, {})
             for level in levels:
                 source_url = f"{GEOBOUNDARIES_BASE}/{country}/{level}/geoBoundaries-{country}-{level}_simplified.geojson"
+                metadata = boundary_metadata(country, level)
                 boundaries = compact_boundaries(fetch_json(source_url), country, level)
                 relative = f"boundaries/{country}-{level}.json"
                 write_json(staging / relative, boundaries)
@@ -250,8 +274,8 @@ def main() -> None:
                 files[relative] = file_metadata(
                     staging, relative, f"geoBoundaries gbOpen {level}", level,
                     f"{GEOBOUNDARIES_BUILD} snapshot {GEOBOUNDARIES_COMMIT}",
-                    source_url, "CC BY 4.0; attribution required", downloaded_at,
-                    country=country, admin_level=level,
+                    source_url, metadata.pop("license"), downloaded_at,
+                    country=country, admin_level=level, **metadata,
                 )
 
         # Existing boundary files are carried forward with independently recorded metadata.
@@ -260,15 +284,14 @@ def main() -> None:
                 relative = descriptor["file"]
                 if relative in files:
                     continue
-                source_url = f"{GEOBOUNDARIES_BASE}/{country}/{level}/geoBoundaries-{country}-{level}_simplified.geojson"
                 old_metadata = old_files.get(relative, {}) if isinstance(old_files, dict) else {}
-                files[relative] = file_metadata(
-                    staging, relative, f"geoBoundaries gbOpen {level}", level,
-                    f"{GEOBOUNDARIES_BUILD} snapshot {GEOBOUNDARIES_COMMIT}",
-                    source_url, "CC BY 4.0; attribution required",
-                    str(old_metadata.get("downloaded_at", downloaded_at)),
-                    country=country, admin_level=level,
-                )
+                if not old_metadata or not old_metadata.get("boundary_source"):
+                    raise ValueError(f"{relative}: refresh this pack to record its source license")
+                files[relative] = dict(old_metadata)
+                payload = (staging / relative).read_bytes()
+                if (hashlib.sha256(payload).hexdigest() != old_metadata.get("sha256")
+                        or len(payload) != old_metadata.get("byte_size")):
+                    raise ValueError(f"{relative}: existing data failed integrity verification")
 
         manifest = {
             "generatedAt": downloaded_at,
@@ -276,7 +299,7 @@ def main() -> None:
             "country_packs": packs,
             "attribution": [
                 "Natural Earth, Public Domain",
-                "geoBoundaries gbOpen, CC BY 4.0, William & Mary geoLab; Runfola et al. (2020)",
+                "geoBoundaries gbOpen, source-specific licenses; William & Mary geoLab; Runfola et al. (2020)",
             ],
         }
         write_json(staging / "manifest.json", manifest)

@@ -71,7 +71,7 @@ Command-line `--host`, `--port`, and `--endpoint` values take precedence over `H
 }
 ```
 
-`MCP_BEARER_TOKEN` limits access to the MCP service only. Leave it unset for local unauthenticated HTTP use; when it is set, both SSE and Streamable HTTP require the `Authorization: Bearer <token>` header. stdio is unaffected. Chart and map data sources themselves do not require an API key.
+`MCP_BEARER_TOKEN` limits access to the MCP service only. Leave it unset for local unauthenticated HTTP use; when it is set, both SSE and Streamable HTTP require the `Authorization: Bearer <token>` header. stdio is unaffected. Chart and map data sources themselves do not require an API key. Regular charts and China maps send submitted data to the configured remote renderer (AntV by default); do not send sensitive data unless you trust that service.
 
 ## Tool inputs
 
@@ -223,7 +223,7 @@ npx biome ci .
 npm pack --dry-run --ignore-scripts
 ```
 
-The automated suite covers the four-tool list, all 27 dynamic routes, adapters, transports, maps, expression safety, and math discontinuities. The final real-image smoke run passed **40/40** cases. Its images, HTML index, and JSON/Markdown report are retained in [`reports/local-image-smoke/`](reports/local-image-smoke/). The complete before/after tool definitions and methodology are retained in [`reports/token-comparison.md`](reports/token-comparison.md).
+The automated suite covers the four-tool list, all 27 dynamic routes, adapters, transports, maps, expression safety, and math discontinuities. The final real-image smoke run passed **40/40** cases. These historical samples predate the source-license correction. CI regenerates local samples, checks visible OpenStreetMap attribution, and retains the updated report as a workflow artifact; use that artifact to refresh committed examples before public release. Its images, HTML index, and JSON/Markdown report are retained in [`reports/local-image-smoke/`](reports/local-image-smoke/). The complete before/after tool definitions and methodology are retained in [`reports/token-comparison.md`](reports/token-comparison.md).
 
 ## Known limits
 
@@ -236,4 +236,4 @@ The automated suite covers the four-tool list, all 27 dynamic routes, adapters, 
 
 This repository is a refactor of [antvis/mcp-server-chart](https://github.com/antvis/mcp-server-chart); its MIT license and AntV copyright notice are retained in [LICENSE](LICENSE).
 
-Overseas `ADM0` and city data are derived from Natural Earth and are Public Domain. `ADM1`/`ADM2` packs use geoBoundaries gbOpen under CC BY 4.0 with required attribution: William & Mary geoLab; Runfola et al. (2020). Exact versions, URLs, hashes, and source metadata are in [`src/data/overseas/manifest.json`](src/data/overseas/manifest.json).
+Overseas `ADM0` and city data are derived from Natural Earth and are Public Domain. `ADM1`/`ADM2` packs use geoBoundaries gbOpen with source-specific licenses. The pinned Japanese ADM1 metadata specifies ODbL 1.0; ADM2 specifies CC BY-SA 2.0 but identifies a 2017 OpenStreetMap source, whose current terms are ODbL. Clarify the ADM2 upstream licensing discrepancy before public redistribution. See [data licenses and attribution](src/data/overseas/DATA-LICENSES.md) and [the manifest](src/data/overseas/manifest.json).
