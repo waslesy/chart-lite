@@ -35,6 +35,85 @@ GEOBOUNDARIES_BASE = (
 )
 
 
+JAPAN_REVISION = "b403e71eb97f1fdf32f63d16bd485129f703855e"
+JAPAN_BASE = (
+    "https://raw.githubusercontent.com/smartnews-smri/japan-topography/"
+    f"{JAPAN_REVISION}/data/municipality/geojson/s0010"
+)
+JAPAN_SOURCE = "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2021.html"
+JAPAN_TERMS = "https://nlftp.mlit.go.jp/ksj/other/agreement_01.html"
+JAPAN_FILES = {
+    "ADM1": ("prefectures.json", "d2c96165429fed6a819c389e3c2b4f8a479f2dd0", 47),
+    "ADM2": ("N03-21_210101_designated_city.json", "fae9b58983dcd926c087b717c49a943b04bbe0a6", 1747),
+}
+JAPAN_NAMES = "北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県".split()
+JAPAN_ENGLISH_NAMES = "Hokkaido|Aomori|Iwate|Miyagi|Akita|Yamagata|Fukushima|Ibaraki|Tochigi|Gunma|Saitama|Chiba|Tokyo|Kanagawa|Niigata|Toyama|Ishikawa Prefecture|Fukui Prefecture|Yamanashi|Nagano|Gifu Prefecture|Shizuoka|Aichi Prefecture|Mie Prefecture|Shiga|Kyoto Prefecture|Osaka Prefecture|Hyogo Prefecture|Nara Prefecture|Wakayama Prefecture|Tottori Prefecture|Shimane|Okayama Prefecture|Hiroshima|Yamaguchi|Tokushima Prefecture|Kagawa Prefecture|Ehime Prefecture|Kochi Prefecture|Fukuoka Prefecture|Saga Prefecture|Nagasaki Prefecture|Kumamoto|Oita|Miyazaki Prefecture|Kagoshima Prefecture|Okinawa Prefecture".split("|")
+
+
+def japan_boundaries(level: str) -> tuple[dict[str, Any], dict[str, str]]:
+    filename, blob_sha, count = JAPAN_FILES[level]
+    url = f"{JAPAN_BASE}/{filename}"
+    with urllib.request.urlopen(url, timeout=180) as response:
+        payload = response.read()
+    actual = hashlib.sha1(f"blob {len(payload)}\0".encode() + payload).hexdigest()
+    if actual != blob_sha:
+        raise ValueError(f"Japan {level}: pinned source blob mismatch")
+
+    def ring(points: list[list[float]]) -> list[list[float]]:
+        stride = max(1, math.ceil((len(points) - 1) / 119))
+        selected = []
+        for point in points[:-1:stride]:
+            rounded = [math.floor(v * 100000 + 0.5) / 100000 for v in point[:2]]
+            if not selected or rounded != selected[-1]:
+                selected.append(rounded)
+        if len({tuple(point) for point in selected}) < 3:
+            selected = [point[:2] for point in points[:-1]]
+        if len(selected) < 3:
+            raise ValueError("Invalid Japan boundary ring")
+        return selected + [selected[0]]
+
+    def geometry(value: dict[str, Any]) -> dict[str, Any]:
+        kind = value["type"]
+        if kind == "Polygon":
+            coordinates = [ring(part) for part in value["coordinates"]]
+        elif kind == "MultiPolygon":
+            coordinates = [[ring(part) for part in polygon] for polygon in value["coordinates"]]
+        else:
+            raise ValueError(f"Invalid Japan boundary geometry: {kind}")
+        return {"type": kind, "coordinates": coordinates}
+
+    features = []
+    for feature in json.loads(payload)["features"]:
+        props = feature["properties"]
+        index = JAPAN_NAMES.index(props["N03_001"])
+        if level == "ADM1":
+            code = f"JP-{index + 1:02d}"
+            name = JAPAN_ENGLISH_NAMES[index]
+        else:
+            code = props.get("N03_007")
+            if not code:
+                continue
+            name = props.get("N03_004") or props.get("N03_003")
+        if not name:
+            raise ValueError(f"Missing Japan boundary name: {code}")
+        features.append({
+            "type": "Feature",
+            "properties": {"code": code, "id": code, "name": name, "country": "JPN", "level": level},
+            "geometry": geometry(feature["geometry"]),
+        })
+    features.sort(key=lambda feature: feature["properties"]["code"])
+    if len(features) != count or len({f["properties"]["code"] for f in features}) != count:
+        raise ValueError(f"Unexpected Japan {level} coverage")
+    return {"type": "FeatureCollection", "features": features}, {
+        "source_url": url, "license": "CC BY 4.0",
+        "source_revision": JAPAN_REVISION, "source_blob_sha": blob_sha,
+        "boundary_source": "Japan Ministry of Land, Infrastructure, Transport and Tourism (MLIT) N03",
+        "license_source": JAPAN_TERMS, "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": f"Japan MLIT N03 (2021); simplified by SmartNews Media Research Institute and chart-lite; {JAPAN_SOURCE}",
+        "source_page": JAPAN_SOURCE,
+    }
+
+
 def fetch_json(url: str) -> dict[str, Any]:
     request = urllib.request.Request(
         url, headers={"User-Agent": "chart-lite-data-fetcher"}
@@ -265,15 +344,22 @@ def main() -> None:
         for country in countries:
             packs.setdefault(country, {})
             for level in levels:
-                source_url = f"{GEOBOUNDARIES_BASE}/{country}/{level}/geoBoundaries-{country}-{level}_simplified.geojson"
-                metadata = boundary_metadata(country, level)
-                boundaries = compact_boundaries(fetch_json(source_url), country, level)
+                if country == "JPN":
+                    boundaries, metadata = japan_boundaries(level)
+                    source_url = metadata.pop("source_url")
+                    dataset = f"Japan MLIT N03 {level}"
+                    version = "2021-01-01; SmartNews 1% simplified"
+                else:
+                    source_url = f"{GEOBOUNDARIES_BASE}/{country}/{level}/geoBoundaries-{country}-{level}_simplified.geojson"
+                    metadata = boundary_metadata(country, level)
+                    boundaries = compact_boundaries(fetch_json(source_url), country, level)
+                    dataset = f"geoBoundaries gbOpen {level}"
+                    version = f"{GEOBOUNDARIES_BUILD} snapshot {GEOBOUNDARIES_COMMIT}"
                 relative = f"boundaries/{country}-{level}.json"
                 write_json(staging / relative, boundaries)
                 packs[country][level] = {"file": relative}
                 files[relative] = file_metadata(
-                    staging, relative, f"geoBoundaries gbOpen {level}", level,
-                    f"{GEOBOUNDARIES_BUILD} snapshot {GEOBOUNDARIES_COMMIT}",
+                    staging, relative, dataset, level, version,
                     source_url, metadata.pop("license"), downloaded_at,
                     country=country, admin_level=level, **metadata,
                 )
@@ -299,7 +385,7 @@ def main() -> None:
             "country_packs": packs,
             "attribution": [
                 "Natural Earth, Public Domain",
-                "geoBoundaries gbOpen, source-specific licenses; William & Mary geoLab; Runfola et al. (2020)",
+                *sorted({metadata["attribution"] for metadata in files.values() if metadata.get("attribution")}),
             ],
         }
         write_json(staging / "manifest.json", manifest)
