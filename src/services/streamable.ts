@@ -2,8 +2,8 @@ import type { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import cors from "cors";
 import express, { type Request, type Response } from "express";
-import { requireBearerToken } from "./auth";
 import { logger } from "../utils/logger";
+import { requireBearerToken } from "./auth";
 
 export const startHTTPStreamableServer = async (
   createServer: () => Server,

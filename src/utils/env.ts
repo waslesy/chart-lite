@@ -1,5 +1,5 @@
-import process from "node:process";
 import { createHash, timingSafeEqual } from "node:crypto";
+import process from "node:process";
 
 /**
  * Get the VIS_REQUEST_SERVER from environment variables.

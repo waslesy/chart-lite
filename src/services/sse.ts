@@ -1,8 +1,8 @@
 import type { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { SSEServerTransport } from "@modelcontextprotocol/sdk/server/sse.js";
 import express, { type Request, type Response } from "express";
-import { requireBearerToken } from "./auth";
 import { logger } from "../utils/logger";
+import { requireBearerToken } from "./auth";
 
 export const startSSEMcpServer = async (
   createServer: () => Server,

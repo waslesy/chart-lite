@@ -147,9 +147,9 @@ describe("MCP Server", () => {
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
     };
-    expect(
-      (await fetch("http://localhost:1124/mcp", request)).status,
-    ).toBe(401);
+    expect((await fetch("http://localhost:1124/mcp", request)).status).toBe(
+      401,
+    );
     expect(
       (
         await fetch("http://localhost:1124/mcp", {
