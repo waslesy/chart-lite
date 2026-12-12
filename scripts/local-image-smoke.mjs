@@ -470,7 +470,10 @@ function visualChecks(buffer, testCase) {
     testCase.name === "visualize-map-overseas-jpn-adm1" ||
     testCase.name === "visualize-map-overseas-jpn-adm2"
   ) {
-    if (!text.includes("© OpenStreetMap contributors") || !text.includes("openstreetmap.org/copyright"))
+    if (
+      !text.includes("© OpenStreetMap contributors") ||
+      !text.includes("openstreetmap.org/copyright")
+    )
       throw new Error("Japanese boundary SVG is missing source attribution");
     checks.push("OpenStreetMap attribution visible in SVG");
   }
