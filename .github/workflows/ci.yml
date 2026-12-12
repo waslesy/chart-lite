@@ -56,18 +56,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Verify original pinned Japanese boundary metadata
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Verify pinned Japan ADM1 source license metadata
         run: |
           python - <<'PY'
           import hashlib, json, urllib.request
-          for level, sha in [
-              ('ADM1', '56d814a3322674565564047d04f371d136c18e319054ee2840963d90aef016d7'),
-              ('ADM2', '292087a9608c34243c8a64f21575866b76a3343d14c36270741610ed2c84904d'),
-          ]:
-              url = f'https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/9469f09/releaseData/gbOpen/JPN/{level}/geoBoundaries-JPN-{level}-metaData.json'
-              with urllib.request.urlopen(url, timeout=30) as response:
-                  data = response.read()
-              if hashlib.sha256(data).hexdigest() != sha:
-                  raise SystemExit(f'{level}: metadata checksum mismatch')
-              print(level, json.dumps(json.loads(data), ensure_ascii=False))
+          with open('src/data/overseas/manifest.json', encoding='utf-8') as manifest:
+              entry = json.load(manifest)['files']['boundaries/JPN-ADM1.json']
+          with urllib.request.urlopen(entry['metadata_url'], timeout=30) as response:
+              data = response.read()
+          if hashlib.sha256(data).hexdigest() != entry['metadata_sha256']:
+              raise SystemExit('Japan ADM1: metadata checksum mismatch')
+          if json.loads(data)['boundaryLicense'] != entry['license']:
+              raise SystemExit('Japan ADM1: source license differs from manifest')
           PY
+      - name: Reproduce the bundled Japan ADM2 from its pinned source
+        run: |
+          python -m venv "$RUNNER_TEMP/geoenv"
+          "$RUNNER_TEMP/geoenv/bin/python" -m pip install shapely==2.1.2
+          "$RUNNER_TEMP/geoenv/bin/python" scripts/fetch-overseas-data.py --output "$RUNNER_TEMP/overseas" --country JPN --levels ADM2
+          cmp "$RUNNER_TEMP/overseas/boundaries/JPN-ADM2.json" src/data/overseas/boundaries/JPN-ADM2.json

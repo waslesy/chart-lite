@@ -1,19 +1,11 @@
 {
-  "generated_at": "2026-08-04T14:05:48.474Z",
+  "generated_at": "2026-12-12T03:54:23.160Z",
+  "fresh_cases": 13,
+  "retained_cases": 27,
   "total": 40,
   "succeeded": 40,
   "failed": 0,
   "by_tool": {
-    "visualize_map": {
-      "total": 9,
-      "succeeded": 9,
-      "failed": 0
-    },
-    "plot_math": {
-      "total": 7,
-      "succeeded": 7,
-      "failed": 0
-    },
     "visualize_data": {
       "total": 17,
       "succeeded": 17,
@@ -23,510 +15,20 @@
       "total": 7,
       "succeeded": 7,
       "failed": 0
+    },
+    "visualize_map": {
+      "total": 9,
+      "succeeded": 9,
+      "failed": 0
+    },
+    "plot_math": {
+      "total": 7,
+      "succeeded": 7,
+      "failed": 0
     }
   },
   "failure_categories": {},
   "results": [
-    {
-      "tool": "visualize_map",
-      "type": "district",
-      "region": "overseas",
-      "input_summary": "{\"type\":\"district\",\"region\":\"overseas\",\"data\":{\"country\":\"FRA\",\"admin_level\":\"ADM0\",\"values\":[{\"code\":\"FRA\",\"value\":1}]}}",
-      "remote": false,
-      "success": true,
-      "warnings": [],
-      "elapsed_ms": 18,
-      "visual_checks": [],
-      "output_file": "reports/local-image-smoke/images/visualize-map-overseas-fra-adm0.svg",
-      "format": "svg",
-      "mime_type": "image/svg+xml",
-      "bytes": 3083,
-      "width": 900,
-      "height": 560,
-      "spec": {
-        "type": "overseas-district-map",
-        "region": "overseas",
-        "data": {
-          "country": "FRA",
-          "admin_level": "ADM0",
-          "values": [
-            {
-              "code": "FRA",
-              "name": "France",
-              "value": 1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "tool": "visualize_map",
-      "type": "district",
-      "region": "overseas",
-      "input_summary": "{\"type\":\"district\",\"region\":\"overseas\",\"data\":{\"country\":\"JPN\",\"admin_level\":\"ADM1\",\"values\":[{\"code\":\"JP-13\",\"value\":100}]}}",
-      "remote": false,
-      "success": true,
-      "warnings": [
-        "46 ADM1 regions have no supplied value"
-      ],
-      "elapsed_ms": 42,
-      "visual_checks": [],
-      "output_file": "reports/local-image-smoke/images/visualize-map-overseas-jpn-adm1.svg",
-      "format": "svg",
-      "mime_type": "image/svg+xml",
-      "bytes": 418880,
-      "width": 900,
-      "height": 560,
-      "spec": {
-        "type": "overseas-district-map",
-        "region": "overseas",
-        "data": {
-          "country": "JPN",
-          "admin_level": "ADM1",
-          "values": [
-            {
-              "code": "JP-13",
-              "name": "Tokyo",
-              "value": 100
-            }
-          ]
-        }
-      }
-    },
-    {
-      "tool": "visualize_map",
-      "type": "district",
-      "region": "overseas",
-      "input_summary": "{\"type\":\"district\",\"region\":\"overseas\",\"data\":{\"country\":\"JPN\",\"admin_level\":\"ADM2\",\"values\":[{\"code\":\"22064153B77932337401071\",\"value\":12}]}}",
-      "remote": false,
-      "success": true,
-      "warnings": [
-        "1717 ADM2 regions have no supplied value"
-      ],
-      "elapsed_ms": 243,
-      "visual_checks": [],
-      "output_file": "reports/local-image-smoke/images/visualize-map-overseas-jpn-adm2.svg",
-      "format": "svg",
-      "mime_type": "image/svg+xml",
-      "bytes": 2944380,
-      "width": 900,
-      "height": 560,
-      "spec": {
-        "type": "overseas-district-map",
-        "region": "overseas",
-        "data": {
-          "country": "JPN",
-          "admin_level": "ADM2",
-          "values": [
-            {
-              "code": "22064153B77932337401071",
-              "name": "Ine",
-              "value": 12
-            }
-          ]
-        }
-      }
-    },
-    {
-      "tool": "visualize_map",
-      "type": "pin",
-      "region": "overseas",
-      "input_summary": "{\"type\":\"pin\",\"region\":\"overseas\",\"data\":[{\"name\":\"Tokyo Tower\",\"longitude\":139.7454,\"latitude\":35.6586}]}",
-      "remote": false,
-      "success": true,
-      "warnings": [],
-      "elapsed_ms": 20,
-      "visual_checks": [],
-      "output_file": "reports/local-image-smoke/images/visualize-map-overseas-pin.svg",
-      "format": "svg",
-      "mime_type": "image/svg+xml",
-      "bytes": 409086,
-      "width": 900,
-      "height": 560,
-      "spec": {
-        "type": "overseas-pin-map",
-        "region": "overseas",
-        "data": [
-          [
-            {
-              "name": "Tokyo Tower",
-              "longitude": 139.7454,
-              "latitude": 35.6586
-            }
-          ]
-        ]
-      }
-    },
-    {
-      "tool": "visualize_map",
-      "type": "path",
-      "region": "overseas",
-      "input_summary": "{\"type\":\"path\",\"region\":\"overseas\",\"data\":[[{\"name\":\"Tokyo Station\",\"longitude\":139.7671,\"latitude\":35.6812},{\"name\":\"Tokyo Tower\",\"longitude\":139.7454,\"latitude\":35.6586}]]}",
-      "remote": false,
-      "success": true,
-      "warnings": [],
-      "elapsed_ms": 17,
-      "visual_checks": [],
-      "output_file": "reports/local-image-smoke/images/visualize-map-overseas-path.svg",
-      "format": "svg",
-      "mime_type": "image/svg+xml",
-      "bytes": 409136,
-      "width": 900,
-      "height": 560,
-      "spec": {
-        "type": "overseas-path-map",
-        "region": "overseas",
-        "data": [
-          [
-            {
-              "name": "Tokyo Station",
-              "longitude": 139.7671,
-              "latitude": 35.6812
-            },
-            {
-              "name": "Tokyo Tower",
-              "longitude": 139.7454,
-              "latitude": 35.6586
-            }
-          ]
-        ]
-      }
-    },
-    {
-      "tool": "visualize_map",
-      "type": "path",
-      "region": "overseas",
-      "input_summary": "{\"type\":\"path\",\"region\":\"overseas\",\"data\":[[{\"longitude\":179,\"latitude\":10},{\"longitude\":-179,\"latitude\":11},{\"longitude\":-178,\"latitude\":12}]]}",
-      "remote": false,
-      "success": true,
-      "warnings": [],
-      "elapsed_ms": 15,
-      "visual_checks": [
-        "dateline route is segmented"
-      ],
-      "output_file": "reports/local-image-smoke/images/visualize-map-overseas-dateline-path.svg",
-      "format": "svg",
-      "mime_type": "image/svg+xml",
-      "bytes": 405974,
-      "width": 900,
-      "height": 560,
-      "spec": {
-        "type": "overseas-path-map",
-        "region": "overseas",
-        "data": [
-          [
-            {
-              "longitude": 179,
-              "latitude": 10
-            },
-            {
-              "longitude": -179,
-              "latitude": 11
-            },
-            {
-              "longitude": -178,
-              "latitude": 12
-            }
-          ]
-        ]
-      }
-    },
-    {
-      "tool": "plot_math",
-      "mode": "explicit",
-      "input_summary": "{\"mode\":\"explicit\",\"expressions\":[\"y=x^2\"],\"domain\":{\"x\":[-3,3]}}",
-      "remote": false,
-      "success": true,
-      "warnings": [],
-      "elapsed_ms": 3,
-      "visual_checks": [],
-      "output_file": "reports/local-image-smoke/images/plot-math-explicit-quadratic.svg",
-      "format": "svg",
-      "mime_type": "image/svg+xml",
-      "bytes": 6448,
-      "width": 720,
-      "height": 720,
-      "spec": {
-        "type": "math-plot",
-        "mode": "explicit",
-        "expressions": [
-          "y=x^2"
-        ],
-        "domain": {
-          "x": [
-            -3,
-            3
-          ]
-        },
-        "bounds": {
-          "x": [
-            -5.236162547576122,
-            5.236162547576122
-          ],
-          "y": [
-            -0.7189453125,
-            9.719921875
-          ]
-        }
-      }
-    },
-    {
-      "tool": "plot_math",
-      "mode": "explicit",
-      "input_summary": "{\"mode\":\"explicit\",\"expressions\":[\"y=1/x\"],\"domain\":{\"x\":[-5,5]},\"range\":{\"y\":[-5,5]}}",
-      "remote": false,
-      "success": true,
-      "warnings": [],
-      "elapsed_ms": 4,
-      "visual_checks": [
-        "multiple curve segments around discontinuities"
-      ],
-      "output_file": "reports/local-image-smoke/images/plot-math-explicit-reciprocal.svg",
-      "format": "svg",
-      "mime_type": "image/svg+xml",
-      "bytes": 17293,
-      "width": 720,
-      "height": 720,
-      "spec": {
-        "type": "math-plot",
-        "mode": "explicit",
-        "expressions": [
-          "y=1/x"
-        ],
-        "domain": {
-          "x": [
-            -5,
-            5
-          ]
-        },
-        "range": {
-          "y": [
-            -5,
-            5
-          ]
-        },
-        "bounds": {
-          "x": [
-            -5.0160256410256405,
-            5.0160256410256405
-          ],
-          "y": [
-            -5,
-            5
-          ]
-        }
-      }
-    },
-    {
-      "tool": "plot_math",
-      "mode": "explicit",
-      "input_summary": "{\"mode\":\"explicit\",\"expressions\":[\"y=tan(x)\"],\"domain\":{\"x\":[-4.39822971502571,4.39822971502571]},\"range\":{\"y\":[-8,8]}}",
-      "remote": false,
-      "success": true,
-      "warnings": [],
-      "elapsed_ms": 4,
-      "visual_checks": [
-        "multiple curve segments around discontinuities"
-      ],
-      "output_file": "reports/local-image-smoke/images/plot-math-explicit-tangent.svg",
-      "format": "svg",
-      "mime_type": "image/svg+xml",
-      "bytes": 31041,
-      "width": 720,
-      "height": 720,
-      "spec": {
-        "type": "math-plot",
-        "mode": "explicit",
-        "expressions": [
-          "y=tan(x)"
-        ],
-        "domain": {
-          "x": [
-            -4.39822971502571,
-            4.39822971502571
-          ]
-        },
-        "range": {
-          "y": [
-            -8,
-            8
-          ]
-        },
-        "bounds": {
-          "x": [
-            -8.025641025641026,
-            8.025641025641026
-          ],
-          "y": [
-            -8,
-            8
-          ]
-        }
-      }
-    },
-    {
-      "tool": "plot_math",
-      "mode": "parametric",
-      "input_summary": "{\"mode\":\"parametric\",\"expressions\":[\"x=cos(t); y=sin(t)\"],\"domain\":{\"t\":[0,\"2*pi\"]}}",
-      "remote": false,
-      "success": true,
-      "warnings": [],
-      "elapsed_ms": 2,
-      "visual_checks": [
-        "parametric circle SVG generated with equal numeric plot scale"
-      ],
-      "output_file": "reports/local-image-smoke/images/plot-math-parametric-circle.svg",
-      "format": "svg",
-      "mime_type": "image/svg+xml",
-      "bytes": 5277,
-      "width": 720,
-      "height": 720,
-      "spec": {
-        "type": "math-plot",
-        "mode": "parametric",
-        "expressions": [
-          "x=cos(t); y=sin(t)"
-        ],
-        "domain": {
-          "t": [
-            0,
-            "2*pi"
-          ]
-        },
-        "bounds": {
-          "x": [
-            -1.1637179487179488,
-            1.1637179487179488
-          ],
-          "y": [
-            -1.16,
-            1.16
-          ]
-        }
-      }
-    },
-    {
-      "tool": "plot_math",
-      "mode": "polar",
-      "input_summary": "{\"mode\":\"polar\",\"expressions\":[\"r=1+0.5*cos(5*theta)\"],\"domain\":{\"theta\":[0,\"2*pi\"]}}",
-      "remote": false,
-      "success": true,
-      "warnings": [],
-      "elapsed_ms": 2,
-      "visual_checks": [],
-      "output_file": "reports/local-image-smoke/images/plot-math-polar-rose.svg",
-      "format": "svg",
-      "mime_type": "image/svg+xml",
-      "bytes": 9396,
-      "width": 720,
-      "height": 720,
-      "spec": {
-        "type": "math-plot",
-        "mode": "polar",
-        "expressions": [
-          "r=1+0.5*cos(5*theta)"
-        ],
-        "domain": {
-          "theta": [
-            0,
-            "2*pi"
-          ]
-        },
-        "bounds": {
-          "x": [
-            -1.5380309094852933,
-            1.7907406099493333
-          ],
-          "y": [
-            -1.6568672917212277,
-            1.6612691749356525
-          ]
-        }
-      }
-    },
-    {
-      "tool": "plot_math",
-      "mode": "implicit",
-      "input_summary": "{\"mode\":\"implicit\",\"expressions\":[\"x^2+y^2=25\"],\"domain\":{\"x\":[-6,6],\"y\":[-6,6]}}",
-      "remote": false,
-      "success": true,
-      "warnings": [],
-      "elapsed_ms": 13,
-      "visual_checks": [],
-      "output_file": "reports/local-image-smoke/images/plot-math-implicit-circle.svg",
-      "format": "svg",
-      "mime_type": "image/svg+xml",
-      "bytes": 26539,
-      "width": 720,
-      "height": 720,
-      "spec": {
-        "type": "math-plot",
-        "mode": "implicit",
-        "expressions": [
-          "x^2+y^2=25"
-        ],
-        "domain": {
-          "x": [
-            -6,
-            6
-          ],
-          "y": [
-            -6,
-            6
-          ]
-        },
-        "bounds": {
-          "x": [
-            -6.019230769230769,
-            6.019230769230769
-          ],
-          "y": [
-            -6,
-            6
-          ]
-        }
-      }
-    },
-    {
-      "tool": "plot_math",
-      "mode": "explicit",
-      "input_summary": "{\"mode\":\"explicit\",\"expressions\":[\"y=x^2\",\"y=2*x-1\"],\"domain\":{\"x\":[-3,3]}}",
-      "remote": false,
-      "success": true,
-      "warnings": [],
-      "elapsed_ms": 2,
-      "visual_checks": [],
-      "output_file": "reports/local-image-smoke/images/plot-math-explicit-multiple.svg",
-      "format": "svg",
-      "mime_type": "image/svg+xml",
-      "bytes": 7969,
-      "width": 720,
-      "height": 720,
-      "spec": {
-        "type": "math-plot",
-        "mode": "explicit",
-        "expressions": [
-          "y=x^2",
-          "y=2*x-1"
-        ],
-        "domain": {
-          "x": [
-            -3,
-            3
-          ]
-        },
-        "bounds": {
-          "x": [
-            -9.164278846153845,
-            9.164278846153845
-          ],
-          "y": [
-            -8.01,
-            10.26
-          ]
-        }
-      }
-    },
     {
       "tool": "visualize_data",
       "type": "area",
@@ -1796,12 +1298,528 @@
         "height": 1000
       },
       "visual_checks": []
+    },
+    {
+      "tool": "visualize_map",
+      "type": "district",
+      "region": "overseas",
+      "input_summary": "{\"type\":\"district\",\"region\":\"overseas\",\"data\":{\"country\":\"FRA\",\"admin_level\":\"ADM0\",\"values\":[{\"code\":\"FRA\",\"value\":1}]}}",
+      "remote": false,
+      "success": true,
+      "warnings": [],
+      "elapsed_ms": 14,
+      "declared_mime_type": "image/svg+xml",
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/visualize-map-overseas-fra-adm0.svg",
+      "format": "svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 3083,
+      "width": 900,
+      "height": 560,
+      "spec": {
+        "type": "overseas-district-map",
+        "region": "overseas",
+        "data": {
+          "country": "FRA",
+          "admin_level": "ADM0",
+          "values": [
+            {
+              "code": "FRA",
+              "name": "France",
+              "value": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "visualize_map",
+      "type": "district",
+      "region": "overseas",
+      "input_summary": "{\"type\":\"district\",\"region\":\"overseas\",\"data\":{\"country\":\"JPN\",\"admin_level\":\"ADM1\",\"values\":[{\"code\":\"JP-13\",\"value\":100}]}}",
+      "remote": false,
+      "success": true,
+      "warnings": [
+        "46 ADM1 regions have no supplied value"
+      ],
+      "elapsed_ms": 54,
+      "declared_mime_type": "image/svg+xml",
+      "visual_checks": [
+        "OpenStreetMap attribution visible in SVG"
+      ],
+      "output_file": "reports/local-image-smoke/images/visualize-map-overseas-jpn-adm1.svg",
+      "format": "svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 419014,
+      "width": 900,
+      "height": 560,
+      "spec": {
+        "type": "overseas-district-map",
+        "region": "overseas",
+        "data": {
+          "country": "JPN",
+          "admin_level": "ADM1",
+          "values": [
+            {
+              "code": "JP-13",
+              "name": "Tokyo",
+              "value": 100
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "visualize_map",
+      "type": "district",
+      "region": "overseas",
+      "input_summary": "{\"type\":\"district\",\"region\":\"overseas\",\"data\":{\"country\":\"JPN\",\"admin_level\":\"ADM2\",\"values\":[{\"code\":\"01101\",\"value\":8},{\"code\":\"26463\",\"value\":12}]}}",
+      "remote": false,
+      "success": true,
+      "warnings": [
+        "1903 ADM2 regions have no supplied value"
+      ],
+      "elapsed_ms": 204,
+      "declared_mime_type": "image/svg+xml",
+      "visual_checks": [
+        "MLIT N03 attribution and CC BY 4.0 visible in SVG"
+      ],
+      "output_file": "reports/local-image-smoke/images/visualize-map-overseas-jpn-adm2.svg",
+      "format": "svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 1856368,
+      "width": 900,
+      "height": 560,
+      "spec": {
+        "type": "overseas-district-map",
+        "region": "overseas",
+        "data": {
+          "country": "JPN",
+          "admin_level": "ADM2",
+          "values": [
+            {
+              "code": "01101",
+              "name": "札幌市中央区",
+              "value": 8
+            },
+            {
+              "code": "26463",
+              "name": "伊根町",
+              "value": 12
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "visualize_map",
+      "type": "pin",
+      "region": "overseas",
+      "input_summary": "{\"type\":\"pin\",\"region\":\"overseas\",\"data\":[{\"name\":\"Tokyo Tower\",\"longitude\":139.7454,\"latitude\":35.6586}]}",
+      "remote": false,
+      "success": true,
+      "warnings": [],
+      "elapsed_ms": 23,
+      "declared_mime_type": "image/svg+xml",
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/visualize-map-overseas-pin.svg",
+      "format": "svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 409086,
+      "width": 900,
+      "height": 560,
+      "spec": {
+        "type": "overseas-pin-map",
+        "region": "overseas",
+        "data": [
+          [
+            {
+              "name": "Tokyo Tower",
+              "longitude": 139.7454,
+              "latitude": 35.6586
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "tool": "visualize_map",
+      "type": "path",
+      "region": "overseas",
+      "input_summary": "{\"type\":\"path\",\"region\":\"overseas\",\"data\":[[{\"name\":\"Tokyo Station\",\"longitude\":139.7671,\"latitude\":35.6812},{\"name\":\"Tokyo Tower\",\"longitude\":139.7454,\"latitude\":35.6586}]]}",
+      "remote": false,
+      "success": true,
+      "warnings": [],
+      "elapsed_ms": 17,
+      "declared_mime_type": "image/svg+xml",
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/visualize-map-overseas-path.svg",
+      "format": "svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 409136,
+      "width": 900,
+      "height": 560,
+      "spec": {
+        "type": "overseas-path-map",
+        "region": "overseas",
+        "data": [
+          [
+            {
+              "name": "Tokyo Station",
+              "longitude": 139.7671,
+              "latitude": 35.6812
+            },
+            {
+              "name": "Tokyo Tower",
+              "longitude": 139.7454,
+              "latitude": 35.6586
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "tool": "visualize_map",
+      "type": "path",
+      "region": "overseas",
+      "input_summary": "{\"type\":\"path\",\"region\":\"overseas\",\"data\":[[{\"longitude\":179,\"latitude\":10},{\"longitude\":-179,\"latitude\":11},{\"longitude\":-178,\"latitude\":12}]]}",
+      "remote": false,
+      "success": true,
+      "warnings": [],
+      "elapsed_ms": 20,
+      "declared_mime_type": "image/svg+xml",
+      "visual_checks": [
+        "dateline route is segmented"
+      ],
+      "output_file": "reports/local-image-smoke/images/visualize-map-overseas-dateline-path.svg",
+      "format": "svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 405974,
+      "width": 900,
+      "height": 560,
+      "spec": {
+        "type": "overseas-path-map",
+        "region": "overseas",
+        "data": [
+          [
+            {
+              "longitude": 179,
+              "latitude": 10
+            },
+            {
+              "longitude": -179,
+              "latitude": 11
+            },
+            {
+              "longitude": -178,
+              "latitude": 12
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "tool": "plot_math",
+      "mode": "explicit",
+      "input_summary": "{\"mode\":\"explicit\",\"expressions\":[\"y=x^2\"],\"domain\":{\"x\":[-3,3]}}",
+      "remote": false,
+      "success": true,
+      "warnings": [],
+      "elapsed_ms": 5,
+      "declared_mime_type": "image/svg+xml",
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/plot-math-explicit-quadratic.svg",
+      "format": "svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 6448,
+      "width": 720,
+      "height": 720,
+      "spec": {
+        "type": "math-plot",
+        "mode": "explicit",
+        "expressions": [
+          "y=x^2"
+        ],
+        "domain": {
+          "x": [
+            -3,
+            3
+          ]
+        },
+        "bounds": {
+          "x": [
+            -5.236162547576122,
+            5.236162547576122
+          ],
+          "y": [
+            -0.7189453125,
+            9.719921875
+          ]
+        }
+      }
+    },
+    {
+      "tool": "plot_math",
+      "mode": "explicit",
+      "input_summary": "{\"mode\":\"explicit\",\"expressions\":[\"y=1/x\"],\"domain\":{\"x\":[-5,5]},\"range\":{\"y\":[-5,5]}}",
+      "remote": false,
+      "success": true,
+      "warnings": [],
+      "elapsed_ms": 6,
+      "declared_mime_type": "image/svg+xml",
+      "visual_checks": [
+        "multiple curve segments around discontinuities"
+      ],
+      "output_file": "reports/local-image-smoke/images/plot-math-explicit-reciprocal.svg",
+      "format": "svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 17293,
+      "width": 720,
+      "height": 720,
+      "spec": {
+        "type": "math-plot",
+        "mode": "explicit",
+        "expressions": [
+          "y=1/x"
+        ],
+        "domain": {
+          "x": [
+            -5,
+            5
+          ]
+        },
+        "range": {
+          "y": [
+            -5,
+            5
+          ]
+        },
+        "bounds": {
+          "x": [
+            -5.0160256410256405,
+            5.0160256410256405
+          ],
+          "y": [
+            -5,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "tool": "plot_math",
+      "mode": "explicit",
+      "input_summary": "{\"mode\":\"explicit\",\"expressions\":[\"y=tan(x)\"],\"domain\":{\"x\":[-4.39822971502571,4.39822971502571]},\"range\":{\"y\":[-8,8]}}",
+      "remote": false,
+      "success": true,
+      "warnings": [],
+      "elapsed_ms": 6,
+      "declared_mime_type": "image/svg+xml",
+      "visual_checks": [
+        "multiple curve segments around discontinuities"
+      ],
+      "output_file": "reports/local-image-smoke/images/plot-math-explicit-tangent.svg",
+      "format": "svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 31041,
+      "width": 720,
+      "height": 720,
+      "spec": {
+        "type": "math-plot",
+        "mode": "explicit",
+        "expressions": [
+          "y=tan(x)"
+        ],
+        "domain": {
+          "x": [
+            -4.39822971502571,
+            4.39822971502571
+          ]
+        },
+        "range": {
+          "y": [
+            -8,
+            8
+          ]
+        },
+        "bounds": {
+          "x": [
+            -8.025641025641026,
+            8.025641025641026
+          ],
+          "y": [
+            -8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "tool": "plot_math",
+      "mode": "parametric",
+      "input_summary": "{\"mode\":\"parametric\",\"expressions\":[\"x=cos(t); y=sin(t)\"],\"domain\":{\"t\":[0,\"2*pi\"]}}",
+      "remote": false,
+      "success": true,
+      "warnings": [],
+      "elapsed_ms": 3,
+      "declared_mime_type": "image/svg+xml",
+      "visual_checks": [
+        "parametric circle SVG generated with equal numeric plot scale"
+      ],
+      "output_file": "reports/local-image-smoke/images/plot-math-parametric-circle.svg",
+      "format": "svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 5277,
+      "width": 720,
+      "height": 720,
+      "spec": {
+        "type": "math-plot",
+        "mode": "parametric",
+        "expressions": [
+          "x=cos(t); y=sin(t)"
+        ],
+        "domain": {
+          "t": [
+            0,
+            "2*pi"
+          ]
+        },
+        "bounds": {
+          "x": [
+            -1.1637179487179488,
+            1.1637179487179488
+          ],
+          "y": [
+            -1.16,
+            1.16
+          ]
+        }
+      }
+    },
+    {
+      "tool": "plot_math",
+      "mode": "polar",
+      "input_summary": "{\"mode\":\"polar\",\"expressions\":[\"r=1+0.5*cos(5*theta)\"],\"domain\":{\"theta\":[0,\"2*pi\"]}}",
+      "remote": false,
+      "success": true,
+      "warnings": [],
+      "elapsed_ms": 3,
+      "declared_mime_type": "image/svg+xml",
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/plot-math-polar-rose.svg",
+      "format": "svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 9396,
+      "width": 720,
+      "height": 720,
+      "spec": {
+        "type": "math-plot",
+        "mode": "polar",
+        "expressions": [
+          "r=1+0.5*cos(5*theta)"
+        ],
+        "domain": {
+          "theta": [
+            0,
+            "2*pi"
+          ]
+        },
+        "bounds": {
+          "x": [
+            -1.5380309094852933,
+            1.7907406099493333
+          ],
+          "y": [
+            -1.6568672917212277,
+            1.6612691749356525
+          ]
+        }
+      }
+    },
+    {
+      "tool": "plot_math",
+      "mode": "implicit",
+      "input_summary": "{\"mode\":\"implicit\",\"expressions\":[\"x^2+y^2=25\"],\"domain\":{\"x\":[-6,6],\"y\":[-6,6]}}",
+      "remote": false,
+      "success": true,
+      "warnings": [],
+      "elapsed_ms": 20,
+      "declared_mime_type": "image/svg+xml",
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/plot-math-implicit-circle.svg",
+      "format": "svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 26539,
+      "width": 720,
+      "height": 720,
+      "spec": {
+        "type": "math-plot",
+        "mode": "implicit",
+        "expressions": [
+          "x^2+y^2=25"
+        ],
+        "domain": {
+          "x": [
+            -6,
+            6
+          ],
+          "y": [
+            -6,
+            6
+          ]
+        },
+        "bounds": {
+          "x": [
+            -6.019230769230769,
+            6.019230769230769
+          ],
+          "y": [
+            -6,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "tool": "plot_math",
+      "mode": "explicit",
+      "input_summary": "{\"mode\":\"explicit\",\"expressions\":[\"y=x^2\",\"y=2*x-1\"],\"domain\":{\"x\":[-3,3]}}",
+      "remote": false,
+      "success": true,
+      "warnings": [],
+      "elapsed_ms": 2,
+      "declared_mime_type": "image/svg+xml",
+      "visual_checks": [],
+      "output_file": "reports/local-image-smoke/images/plot-math-explicit-multiple.svg",
+      "format": "svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 7969,
+      "width": 720,
+      "height": 720,
+      "spec": {
+        "type": "math-plot",
+        "mode": "explicit",
+        "expressions": [
+          "y=x^2",
+          "y=2*x-1"
+        ],
+        "domain": {
+          "x": [
+            -3,
+            3
+          ]
+        },
+        "bounds": {
+          "x": [
+            -9.164278846153845,
+            9.164278846153845
+          ],
+          "y": [
+            -8.01,
+            10.26
+          ]
+        }
+      }
     }
-  ],
-  "verification_notes": [
-    "China district single-value case was generated by DeepSeek on Windows through a real MCP call and AntV remote chain.",
-    "The supplied image was downloaded and verified as a non-empty PNG with Pillow (1600x1000).",
-    "DeepSeek did not expose _meta.warnings; warning presence in the original MCP response is therefore not independently confirmed.",
-    "Compatibility strategy: one distinct finite China district value is converted to a one-color enum mapping before the AntV request, avoiding min=max continuous-scale NaN colors."
   ]
 }

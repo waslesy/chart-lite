@@ -7,6 +7,7 @@ import {
   getCountryPack,
   getDatasetInfo,
   getInstalledCountryPacks,
+  getSvgAttribution,
   getWorldFeatures,
 } from "./data";
 import type {
@@ -728,12 +729,18 @@ export function renderOverseasMap(input: OverseasMapInput) {
     baseFeaturesOverride,
   );
   const attribution = getAttribution(datasetFiles);
-  const hasOsm = attribution.some((credit) => credit.includes("OpenStreetMap"));
-  const svg = hasOsm
-    ? renderedSvg.replace(
-        "</svg>",
-        `<text x="8" y="${height - 5}" font-size="10" fill="#374151">${svgEscape("© OpenStreetMap contributors · geoBoundaries · openstreetmap.org/copyright")}</text></svg>`,
-      )
+  const svgAttribution = getSvgAttribution(datasetFiles);
+  const attributionLabel =
+    svgAttribution?.label ??
+    (attribution.some((credit) => credit.includes("OpenStreetMap"))
+      ? "© OpenStreetMap contributors · geoBoundaries · openstreetmap.org/copyright"
+      : "");
+  const creditText = `<text x="8" y="${height - 5}" font-size="10" fill="#374151">${svgEscape(attributionLabel)}</text>`;
+  const credit = svgAttribution
+    ? `<a href="${svgEscape(svgAttribution.url)}">${creditText}</a>`
+    : creditText;
+  const svg = attributionLabel
+    ? renderedSvg.replace("</svg>", () => `${credit}</svg>`)
     : renderedSvg;
   if (!svg.startsWith("<svg") || /NaN|Infinity/.test(svg))
     throw new Error("overseas renderer produced invalid SVG");

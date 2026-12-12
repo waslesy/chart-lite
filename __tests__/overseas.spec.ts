@@ -176,14 +176,32 @@ describe("offline overseas maps", () => {
       data: {
         country: "JPN",
         admin_level: "ADM2",
-        values: [{ code: "22064153B77932337401071", value: 12 }],
+        values: [
+          { code: "01101", value: 8 },
+          { name: "伊根町", value: 12 },
+        ],
       },
     });
-    expect(adm2._meta.spec).toMatchObject({ data: { admin_level: "ADM2" } });
+    expect(adm2._meta.spec).toMatchObject({
+      data: {
+        admin_level: "ADM2",
+        values: [
+          { code: "01101", name: "札幌市中央区", value: 8 },
+          { code: "26463", name: "伊根町", value: 12 },
+        ],
+      },
+    });
     expect(adm2._meta.attribution.join(" ")).toContain(
-      "Creative Commons Attribution-ShareAlike 2.0",
+      "Creative Commons Attribution 4.0 International",
     );
-    expect(svgOf(adm2)).toContain("OpenStreetMap contributors");
+    expect(svgOf(adm2)).toContain(
+      "国土交通省「国土数値情報（行政区域データ）」を加工 · CC BY 4.0",
+    );
+    expect(svgOf(adm2)).toContain(
+      'href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html"',
+    );
+    expect(svgOf(adm2)).not.toContain("OpenStreetMap contributors");
+    expect(svgOf(categorical)).toContain("OpenStreetMap contributors");
   });
 
   it("rejects ambiguous, missing, and invalid overseas inputs", () => {
