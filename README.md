@@ -223,7 +223,7 @@ npx biome ci .
 npm pack --dry-run --ignore-scripts
 ```
 
-The automated suite covers the four-tool list, all 27 dynamic routes, adapters, transports, maps, expression safety, and math discontinuities. The final real-image smoke run passed **40/40** cases. Its images, HTML index, and JSON/Markdown report are retained in [`reports/local-image-smoke/`](reports/local-image-smoke/). The complete before/after tool definitions and methodology are retained in [`reports/token-comparison.md`](reports/token-comparison.md).
+The automated suite covers the four-tool list, all 27 dynamic routes, adapters, transports, maps, expression safety, and math discontinuities. The final real-image smoke run passed **40/40** cases. These historical samples predate the source-license correction; regenerate affected boundary-map samples before public release. Its images, HTML index, and JSON/Markdown report are retained in [`reports/local-image-smoke/`](reports/local-image-smoke/). The complete before/after tool definitions and methodology are retained in [`reports/token-comparison.md`](reports/token-comparison.md).
 
 ## Known limits
 

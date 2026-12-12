@@ -10,16 +10,10 @@
         "items": {
           "type": "object",
           "additionalProperties": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
+            "type": [
+              "string",
+              "number",
+              "null"
             ]
           },
           "propertyNames": {
@@ -52,7 +46,10 @@
       },
       "theme": {
         "type": "string",
-        "enum": ["default", "dark"],
+        "enum": [
+          "default",
+          "dark"
+        ],
         "default": "default",
         "description": "Set the theme for the spreadsheet, optional, default is 'default'."
       },
@@ -67,7 +64,9 @@
         "description": "Set the height of chart, default is 400."
       }
     },
-    "required": ["data"]
+    "required": [
+      "data"
+    ]
   },
   "annotations": {
     "title": "Generate Spreadsheet",

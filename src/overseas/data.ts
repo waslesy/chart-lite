@@ -16,6 +16,7 @@ type FileManifest = {
   license: string;
   attribution?: string;
   license_url?: string;
+  license_source?: string;
   downloaded_at: string;
   sha256: string;
   byte_size: number;
@@ -151,7 +152,7 @@ export function getAttribution(files: string[]): string[] {
       [
         metadata.dataset,
         metadata.license,
-        metadata.license_url,
+        metadata.license_url || metadata.license_source,
         metadata.attribution,
       ]
         .filter(Boolean)

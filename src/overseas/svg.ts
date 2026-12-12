@@ -727,10 +727,9 @@ export function renderOverseasMap(input: OverseasMapInput) {
     warnings,
     baseFeaturesOverride,
   );
-  const boundaryCredit = datasetFiles.some((file) =>
-    file.startsWith("boundaries/"),
-  );
-  const svg = boundaryCredit
+  const attribution = getAttribution(datasetFiles);
+  const hasOsm = attribution.some((credit) => credit.includes("OpenStreetMap"));
+  const svg = hasOsm
     ? renderedSvg.replace(
         "</svg>",
         `<text x="8" y="${height - 5}" font-size="10" fill="#374151">${svgEscape("© OpenStreetMap contributors · geoBoundaries · openstreetmap.org/copyright")}</text></svg>`,
@@ -754,7 +753,7 @@ export function renderOverseasMap(input: OverseasMapInput) {
         ...(input.title ? { title: input.title } : {}),
       },
       datasets: getDatasetInfo(datasetFiles),
-      attribution: getAttribution(datasetFiles),
+      attribution,
       ...(warnings.length > 0 ? { warnings } : {}),
     },
   };

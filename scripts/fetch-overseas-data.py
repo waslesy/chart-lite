@@ -284,14 +284,14 @@ def main() -> None:
                 relative = descriptor["file"]
                 if relative in files:
                     continue
-                source_url = f"{GEOBOUNDARIES_BASE}/{country}/{level}/geoBoundaries-{country}-{level}_simplified.geojson"
                 old_metadata = old_files.get(relative, {}) if isinstance(old_files, dict) else {}
                 if not old_metadata or not old_metadata.get("boundary_source"):
                     raise ValueError(f"{relative}: refresh this pack to record its source license")
                 files[relative] = dict(old_metadata)
                 payload = (staging / relative).read_bytes()
-                files[relative]["sha256"] = hashlib.sha256(payload).hexdigest()
-                files[relative]["byte_size"] = len(payload)
+                if (hashlib.sha256(payload).hexdigest() != old_metadata.get("sha256")
+                        or len(payload) != old_metadata.get("byte_size")):
+                    raise ValueError(f"{relative}: existing data failed integrity verification")
 
         manifest = {
             "generatedAt": downloaded_at,
