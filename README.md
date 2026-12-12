@@ -241,3 +241,5 @@ The automated suite covers the four-tool list, all 27 dynamic routes, adapters, 
 This repository is a refactor of [antvis/mcp-server-chart](https://github.com/antvis/mcp-server-chart); its MIT license and AntV copyright notice are retained in [LICENSE](LICENSE).
 
 Overseas `ADM0` and city data come from Natural Earth (Public Domain). Japan `ADM1` uses geoBoundaries gbOpen data from OpenStreetMap under ODbL 1.0. Japan `ADM2` uses the Japanese Ministry of Land, Infrastructure, Transport and Tourism's 2026 N03 administrative zones under CC BY 4.0. See [data licenses and attribution](src/data/overseas/DATA-LICENSES.md) and [the manifest](src/data/overseas/manifest.json).
+
+For redistribution, use the current Japan `ADM2` data, as older commits and pull requests contain the previous dataset with conflicting upstream license metadata.
