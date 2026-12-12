@@ -53,7 +53,9 @@ describe("offline overseas maps", () => {
         license: boundary.license,
       }),
     );
-    expect(result._meta.attribution.join(" ")).toContain("CC BY 4.0");
+    expect(result._meta.attribution.join(" ")).toContain(
+      "Open Data Commons Open Database License 1.0",
+    );
   });
 
   it("renders global ADM0 without an installed country pack", () => {
@@ -164,7 +166,9 @@ describe("offline overseas maps", () => {
         values: [{ name: "Tokyo", value: "capital" }],
       },
     });
-    expect(categorical._meta.attribution.join(" ")).toContain("CC BY 4.0");
+    expect(categorical._meta.attribution.join(" ")).toContain(
+      "Open Data Commons Open Database License 1.0",
+    );
 
     const adm2 = renderOverseasMap({
       type: "district",
@@ -176,6 +180,10 @@ describe("offline overseas maps", () => {
       },
     });
     expect(adm2._meta.spec).toMatchObject({ data: { admin_level: "ADM2" } });
+    expect(adm2._meta.attribution.join(" ")).toContain(
+      "Creative Commons Attribution-ShareAlike 2.0",
+    );
+    expect(svgOf(adm2)).toContain("OpenStreetMap contributors");
   });
 
   it("rejects ambiguous, missing, and invalid overseas inputs", () => {

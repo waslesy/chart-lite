@@ -14,6 +14,8 @@ type FileManifest = {
   version: string;
   source_url: string;
   license: string;
+  attribution?: string;
+  license_url?: string;
   downloaded_at: string;
   sha256: string;
   byte_size: number;
@@ -145,6 +147,15 @@ export function getAttribution(files: string[]): string[] {
   const values = files
     .map((file) => manifest.files[file])
     .filter((metadata): metadata is FileManifest => Boolean(metadata))
-    .map((metadata) => `${metadata.dataset}, ${metadata.license}`);
+    .map((metadata) =>
+      [
+        metadata.dataset,
+        metadata.license,
+        metadata.license_url,
+        metadata.attribution,
+      ]
+        .filter(Boolean)
+        .join("; "),
+    );
   return [...new Set(values)];
 }

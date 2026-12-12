@@ -714,7 +714,7 @@ export function renderOverseasMap(input: OverseasMapInput) {
       })),
     );
   }
-  const svg = renderSvg(
+  const renderedSvg = renderSvg(
     input,
     features,
     points,
@@ -727,6 +727,15 @@ export function renderOverseasMap(input: OverseasMapInput) {
     warnings,
     baseFeaturesOverride,
   );
+  const boundaryCredit = datasetFiles.some((file) =>
+    file.startsWith("boundaries/"),
+  );
+  const svg = boundaryCredit
+    ? renderedSvg.replace(
+        "</svg>",
+        `<text x="8" y="${height - 5}" font-size="10" fill="#374151">${svgEscape("© OpenStreetMap contributors · geoBoundaries · openstreetmap.org/copyright")}</text></svg>`,
+      )
+    : renderedSvg;
   if (!svg.startsWith("<svg") || /NaN|Infinity/.test(svg))
     throw new Error("overseas renderer produced invalid SVG");
   return {
