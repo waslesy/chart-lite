@@ -8,11 +8,11 @@ usable. No account, API key, or runtime network access is required.
 from __future__ import annotations
 
 import argparse
-import re
 import hashlib
 import json
 import math
 import os
+import re
 import shutil
 import tempfile
 import urllib.request
@@ -33,14 +33,26 @@ GEOBOUNDARIES_BASE = (
     "https://github.com/wmgeolab/geoBoundaries/raw/"
     f"{GEOBOUNDARIES_COMMIT}/releaseData/gbOpen"
 )
+JPN_ADM2_RELEASE = "2026-08-04.1"
+JPN_ADM2_URL = (
+    "https://geo.maderaojen.me/datasets/jp-municipalities/releases/v1/"
+    f"{JPN_ADM2_RELEASE}/data.geojson"
+)
+JPN_ADM2_SHA256 = "f1ddca348115553297ada27271543e7515fde8d80d279931a83c2c1e66b91924"
+JPN_ADM2_ORIGIN = "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html"
+JPN_ADM2_LICENSE = "https://creativecommons.org/licenses/by/4.0/"
+JPN_ADM2_CREDIT = "国土交通省「国土数値情報（行政区域データ）」を加工"
 
 
-def fetch_json(url: str) -> dict[str, Any]:
+def fetch_json(url: str, sha256: str | None = None) -> dict[str, Any]:
     request = urllib.request.Request(
         url, headers={"User-Agent": "chart-lite-data-fetcher"}
     )
     with urllib.request.urlopen(request, timeout=180) as response:
-        return json.load(response)
+        payload = response.read()
+    if sha256 is not None and hashlib.sha256(payload).hexdigest() != sha256:
+        raise ValueError(f"upstream checksum mismatch: {url}")
+    return json.loads(payload)
 
 
 def boundary_metadata(country: str, level: str) -> dict[str, str]:
@@ -144,6 +156,43 @@ def compact_boundaries(source: dict[str, Any], country: str, level: str) -> dict
     return {"type": "FeatureCollection", "features": features}
 
 
+def compact_japan_municipalities(source: dict[str, Any]) -> dict[str, Any]:
+    try:
+        from shapely import get_parts, make_valid
+        from shapely.geometry import MultiPolygon, mapping, shape
+    except ImportError as error:
+        raise SystemExit("Regenerating Japan ADM2 requires shapely==2.1.2") from error
+
+    features = []
+    codes = set()
+    for feature in source["features"]:
+        props = feature["properties"]
+        code, name = props["N03_007"], props["N03_NAME"]
+        if not re.fullmatch(r"[0-9]{5}", code) or code in codes or not name:
+            raise ValueError(f"invalid or duplicate Japanese municipality: {code!r}, {name!r}")
+        codes.add(code)
+        geometry = feature["geometry"]
+        polygon = shape(geometry)
+        if not polygon.is_valid:
+            polygon = make_valid(polygon)
+            if polygon.geom_type == "GeometryCollection":
+                polygon = MultiPolygon([
+                    part for item in get_parts(polygon) for part in get_parts(item)
+                    if part.geom_type == "Polygon"
+                ])
+            geometry = mapping(polygon)
+        if not polygon.is_valid or polygon.is_empty or polygon.geom_type not in {"Polygon", "MultiPolygon"}:
+            raise ValueError(f"{code}: expected valid polygonal geometry")
+        features.append({
+            "type": "Feature",
+            "properties": {"code": code, "name": name, "country": "JPN", "level": "ADM2"},
+            "geometry": geometry,
+        })
+    if not features:
+        raise ValueError("Japan ADM2: empty source")
+    return {"type": "FeatureCollection", "features": features}
+
+
 def write_json(path: Path, value: Any) -> tuple[str, int]:
     payload = json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n"
     encoded = payload.encode("utf-8")
@@ -161,7 +210,7 @@ def file_metadata(
     source_url: str,
     license_name: str,
     downloaded_at: str,
-    **extra: str,
+    **extra: Any,
 ) -> dict[str, Any]:
     content = (root / relative).read_bytes()
     return {
@@ -265,10 +314,29 @@ def main() -> None:
         for country in countries:
             packs.setdefault(country, {})
             for level in levels:
+                relative = f"boundaries/{country}-{level}.json"
+                if (country, level) == ("JPN", "ADM2"):
+                    source = fetch_json(JPN_ADM2_URL, JPN_ADM2_SHA256)
+                    write_json(staging / relative, compact_japan_municipalities(source))
+                    packs[country][level] = {"file": relative}
+                    files[relative] = file_metadata(
+                        staging, relative, "Japan MLIT N03 Administrative Zones", level,
+                        f"2026-01-01; GeoData {JPN_ADM2_RELEASE}", JPN_ADM2_URL,
+                        "Creative Commons Attribution 4.0 International", downloaded_at,
+                        country=country, admin_level=level, source_revision=JPN_ADM2_RELEASE,
+                        source_sha256=JPN_ADM2_SHA256, boundary_source=JPN_ADM2_ORIGIN,
+                        license_url=JPN_ADM2_LICENSE,
+                        license_source="https://nlftp.mlit.go.jp/ksj/other/agreement_01.html",
+                        attribution=(
+                            f"{JPN_ADM2_CREDIT} ({JPN_ADM2_ORIGIN}); derived from GeoData catalog "
+                            f"release {JPN_ADM2_RELEASE}; polygon validity repaired by chart-lite"
+                        ),
+                        svg_attribution={"label": f"{JPN_ADM2_CREDIT} · CC BY 4.0", "url": JPN_ADM2_ORIGIN},
+                    )
+                    continue
                 source_url = f"{GEOBOUNDARIES_BASE}/{country}/{level}/geoBoundaries-{country}-{level}_simplified.geojson"
                 metadata = boundary_metadata(country, level)
                 boundaries = compact_boundaries(fetch_json(source_url), country, level)
-                relative = f"boundaries/{country}-{level}.json"
                 write_json(staging / relative, boundaries)
                 packs[country][level] = {"file": relative}
                 files[relative] = file_metadata(
@@ -299,7 +367,10 @@ def main() -> None:
             "country_packs": packs,
             "attribution": [
                 "Natural Earth, Public Domain",
-                "geoBoundaries gbOpen, source-specific licenses; William & Mary geoLab; Runfola et al. (2020)",
+                *dict.fromkeys(
+                    metadata["attribution"] for metadata in files.values()
+                    if metadata.get("attribution")
+                ),
             ],
         }
         write_json(staging / "manifest.json", manifest)

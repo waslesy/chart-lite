@@ -235,7 +235,10 @@ const cases = [
       data: {
         country: "JPN",
         admin_level: "ADM2",
-        values: [{ code: "22064153B77932337401071", value: 12 }],
+        values: [
+          { code: "01101", value: 8 },
+          { code: "26463", value: 12 },
+        ],
       },
     },
     remote: false,
@@ -466,16 +469,25 @@ function visualChecks(buffer, testCase) {
       throw new Error("dateline route appears to cross the map in one segment");
     checks.push("dateline route is segmented");
   }
-  if (
-    testCase.name === "visualize-map-overseas-jpn-adm1" ||
-    testCase.name === "visualize-map-overseas-jpn-adm2"
-  ) {
+  if (testCase.name === "visualize-map-overseas-jpn-adm1") {
     if (
       !text.includes("© OpenStreetMap contributors") ||
       !text.includes("openstreetmap.org/copyright")
     )
-      throw new Error("Japanese boundary SVG is missing source attribution");
+      throw new Error("Japan ADM1 SVG is missing OpenStreetMap attribution");
     checks.push("OpenStreetMap attribution visible in SVG");
+  }
+  if (testCase.name === "visualize-map-overseas-jpn-adm2") {
+    if (
+      !text.includes(
+        "国土交通省「国土数値情報（行政区域データ）」を加工 · CC BY 4.0",
+      ) ||
+      !text.includes(
+        'href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-2026.html"',
+      )
+    )
+      throw new Error("Japan ADM2 SVG is missing MLIT attribution");
+    checks.push("MLIT N03 attribution and CC BY 4.0 visible in SVG");
   }
   if (testCase.name === "plot-math-parametric-circle")
     checks.push(
@@ -652,6 +664,8 @@ async function main() {
   results.push(...retryResults);
   const summary = {
     generated_at: new Date().toISOString(),
+    fresh_cases: retryResults.length,
+    retained_cases: results.length - retryResults.length,
     total: results.length,
     succeeded: results.filter((item) => item.success).length,
     failed: results.filter((item) => !item.success).length,
@@ -695,6 +709,8 @@ async function main() {
     "# Local MCP image smoke test",
     "",
     `Generated: ${summary.generated_at}`,
+    `Cases run: ${summary.fresh_cases}. Cases retained from earlier runs: ${summary.retained_cases}.`,
+    "",
     `Total: ${summary.total}`,
     `Succeeded: ${summary.succeeded}`,
     `Failed: ${summary.failed}`,
@@ -724,9 +740,11 @@ async function main() {
   for (const item of results) {
     const variant = item.type ?? item.mode;
     const region = item.region ?? "-";
-    const output = item.output_file
-      ? `[${item.output_file}](${item.output_file})`
-      : "-";
+    const imagePath = item.output_file?.replace(
+      "reports/local-image-smoke/",
+      "",
+    );
+    const output = imagePath ? `[image](${imagePath})` : "-";
     const format = item.format ?? "-";
     const dimensions =
       item.width && item.height ? `${item.width}x${item.height}` : "-";

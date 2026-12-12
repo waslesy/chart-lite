@@ -15,6 +15,7 @@ type FileManifest = {
   source_url: string;
   license: string;
   attribution?: string;
+  svg_attribution?: { label: string; url: string };
   license_url?: string;
   license_source?: string;
   downloaded_at: string;
@@ -159,4 +160,11 @@ export function getAttribution(files: string[]): string[] {
         .join("; "),
     );
   return [...new Set(values)];
+}
+
+export function getSvgAttribution(files: string[]) {
+  const manifest = getManifest();
+  return files
+    .map((file) => manifest.files[file]?.svg_attribution)
+    .find((credit) => credit?.url.startsWith("https://"));
 }
