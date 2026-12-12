@@ -1,32 +1,32 @@
 # chart-lite
 
-`chart-lite` is a lightweight rework of [antvis/mcp-server-chart](https://github.com/antvis/mcp-server-chart). It retains all 27 original visualization types but replaces 27 separate MCP tools with four concise, dynamically routed tools. It also adds local two-dimensional mathematical plotting and offline overseas maps.
+`chart-lite` 是基于 [antvis/mcp-server-chart](https://github.com/antvis/mcp-server-chart) 的轻量化重构项目。保留原有的全部 27 种可视化类型，将 27 个独立 MCP 工具整合为 4 个简洁、动态路由的工具，并新增本地二维数学绘图和离线海外地图功能。
 
-This is an independent community project, not an AntV official release.
+本项目为独立社区项目，非 AntV 官方发布。
 
-## Why four tools?
+## 为什么只使用 4 个工具？
 
-Mounting 27 separately described tools consumed substantial model context before any visualization call. chart-lite groups capabilities by intent, normalizes public inputs, and routes them to the existing renderers. The complete `tools/list` definition fell from **14,806** to **1,395 DeepSeek V3 tokens** (90.6% lower), while all 27 visualization types remain available.
+挂载 27 个拥有独立描述的工具，在实际调用任何可视化功能之前就会占用大量模型上下文。chart-lite 按用途归类功能，统一对外输入格式，并动态路由至现有渲染器。完整的 `tools/list` 定义从 **14,806 Token 降至 1,395 Token（DeepSeek V3 计数，减少 90.6%）**，同时保留全部 27 种可视化类型。
 
-| Tool | Types or modes |
+| 工具 | 支持的类型或模式 |
 | --- | --- |
-| `visualize_data` | `area`, `bar`, `boxplot`, `column`, `dual_axes`, `funnel`, `histogram`, `line`, `liquid`, `pie`, `radar`, `scatter`, `treemap`, `violin`, `waterfall`, `word_cloud`, `spreadsheet` |
-| `visualize_structure` | `fishbone`, `flow`, `mind_map`, `network`, `organization`, `sankey`, `venn` |
-| `visualize_map` | `district`, `pin`, `path` for `china` or `overseas` |
-| `plot_math` | `explicit`, `parametric`, `polar`, `implicit` |
+| `visualize_data` | `area`、`bar`、`boxplot`、`column`、`dual_axes`、`funnel`、`histogram`、`line`、`liquid`、`pie`、`radar`、`scatter`、`treemap`、`violin`、`waterfall`、`word_cloud`、`spreadsheet` |
+| `visualize_structure` | `fishbone`、`flow`、`mind_map`、`network`、`organization`、`sankey`、`venn` |
+| `visualize_map` | `china` 或 `overseas` 区域的 `district`、`pin`、`path` |
+| `plot_math` | `explicit`、`parametric`、`polar`、`implicit` |
 
-## Install
+## 安装
 
 ```bash
 npm install
 npm run build
 ```
 
-The package is named `chart-lite-mcp` to avoid suggesting that it is the official `@antv/mcp-server-chart` package. It is not published by this repository; use a local checkout or an explicit package release when available.
+软件包命名为 `chart-lite-mcp`，以免与官方的 `@antv/mcp-server-chart` 软件包混淆。本仓库目前未发布该软件包，请使用本地检出的源码，或在有正式软件包发行版本时使用该版本。
 
-### stdio MCP configuration
+### stdio MCP 配置
 
-Point an MCP client at a built checkout:
+在 MCP 客户端中指定本地构建后的入口文件：
 
 ```json
 {
@@ -39,24 +39,24 @@ Point an MCP client at a built checkout:
 }
 ```
 
-### SSE and Streamable HTTP
+### SSE 和 Streamable HTTP
 
 ```bash
 node build/index.js --transport sse --port 1122
 node build/index.js --transport streamable --port 1122
 ```
 
-SSE is served at `/sse`; Streamable HTTP is served at `/mcp`.
+SSE 的服务端点为 `/sse`，Streamable HTTP 的服务端点为 `/mcp`。
 
-### Cloud Streamable HTTP
+### 云端 Streamable HTTP 部署
 
-Copy the committed template to a local `.env`, replace the placeholder token, and keep that file private. `.env` is excluded from Git; `.env.example` is the reference configuration. Generate a suitable token with `openssl rand -hex 32`.
+将仓库中的配置模板复制为本地 `.env` 文件，替换占位令牌，并妥善保管该文件。`.env` 已被 Git 忽略，`.env.example` 为参考配置。可使用 `openssl rand -hex 32` 生成令牌。
 
 ```bash
 node --env-file=.env build/index.js --transport streamable --host 0.0.0.0 --port 1122 --endpoint /mcp
 ```
 
-Command-line `--host`, `--port`, and `--endpoint` values take precedence over `HOST`, `PORT`, and `ENDPOINT` in the environment. Configure a Streamable HTTP client as follows:
+命令行参数 `--host`、`--port` 和 `--endpoint` 的优先级高于环境变量 `HOST`、`PORT` 和 `ENDPOINT`。Streamable HTTP 客户端配置如下：
 
 ```json
 {
@@ -71,17 +71,17 @@ Command-line `--host`, `--port`, and `--endpoint` values take precedence over `H
 }
 ```
 
-`MCP_BEARER_TOKEN` limits access to the MCP service only. Leave it unset for local unauthenticated HTTP use; when it is set, both SSE and Streamable HTTP require the `Authorization: Bearer <token>` header. stdio is unaffected. Chart and map data sources themselves do not require an API key. Regular charts and China maps send submitted data to the configured remote renderer (AntV by default); do not send sensitive data unless you trust that service.
+`MCP_BEARER_TOKEN` 仅用于限制 MCP 服务的访问权限。本地使用无需认证的 HTTP 服务时，可不设置该变量；设置后，SSE 和 Streamable HTTP 均要求提供 `Authorization: Bearer <token>` 请求头。stdio 不受影响。图表和地图的数据源本身不需要 API 密钥。常规图表和中国地图会将提交的数据发送至配置的远程渲染服务（默认为 AntV）；请勿向不受信任的服务发送敏感数据。
 
-## Tool inputs
+## 工具参数
 
-Every visualization tool accepts a `type`, `data`, optional `title`, and optional `options`. Defaults such as dimensions, palette, and theme remain server-side. `plot_math` uses `mode`, `expressions`, optional `domain`/`range`, `title`, and `options`.
+每个可视化工具均接受 `type`、`data`，以及可选的 `title` 和 `options`。尺寸、配色和主题等默认值由服务端管理。`plot_math` 使用 `mode`、`expressions`，以及可选的 `domain` / `range`、`title` 和 `options`。
 
 ### `visualize_data`
 
-Use `line` and `area` for trends; `bar` and `column` for category comparison; `pie` and `liquid` for part-to-whole; `scatter` for numeric relationships; `histogram`, `boxplot`, and `violin` for distributions; `radar`, `funnel`, `waterfall`, `dual_axes`, `treemap`, `word_cloud`, and `spreadsheet` for their respective structures.
+趋势展示使用折线图 `line` 和面积图 `area`；类别比较使用条形图 `bar` 和柱状图 `column`；占比展示使用饼图 `pie` 和水波图 `liquid`；数值关系使用散点图 `scatter`；数据分布使用直方图 `histogram`、箱线图 `boxplot` 和小提琴图 `violin`。此外还支持雷达图 `radar`、漏斗图 `funnel`、瀑布图 `waterfall`、双轴图 `dual_axes`、矩形树图 `treemap`、词云 `word_cloud` 和电子表格 `spreadsheet`。
 
-Category-based types (`area`, `bar`, `column`, `funnel`, `line`, `pie`, `radar`, `waterfall`, `word_cloud`) share this shape:
+基于类别的类型（`area`、`bar`、`column`、`funnel`、`line`、`pie`、`radar`、`waterfall`、`word_cloud`）共用以下数据结构：
 
 ```json
 {
@@ -94,7 +94,7 @@ Category-based types (`area`, `bar`, `column`, `funnel`, `line`, `pie`, `radar`,
 }
 ```
 
-Scatter points use `{ "x": number, "y": number, "series"?: string }`; distribution observations use `{ "value": number, "category"?: string, "series"?: string }`.
+散点图的数据点使用 `{ "x": number, "y": number, "series"?: string }`；分布图的观测值使用 `{ "value": number, "category"?: string, "series"?: string }`。
 
 ```json
 {
@@ -109,11 +109,11 @@ Scatter points use `{ "x": number, "y": number, "series"?: string }`; distributi
 }
 ```
 
-`liquid` uses `{ "percent": 0.72 }`; `treemap` uses a `{ name, value, children? }` hierarchy; `spreadsheet` uses `{ rows, row_fields?, column_fields?, value_fields? }`.
+水波图 `liquid` 使用 `{ "percent": 0.72 }`；矩形树图 `treemap` 使用 `{ name, value, children? }` 层级结构；电子表格 `spreadsheet` 使用 `{ rows, row_fields?, column_fields?, value_fields? }`。
 
 ### `visualize_structure`
 
-`flow`, `network`, and `sankey` use nodes and edges. IDs must be unique and edges must reference them; Sankey edge values must be non-negative.
+流程图 `flow`、网络图 `network` 和桑基图 `sankey` 使用节点和边表示结构。节点 ID 必须唯一，边必须引用有效的节点 ID；桑基图的边权重必须为非负数。
 
 ```json
 {
@@ -125,19 +125,19 @@ Scatter points use `{ "x": number, "y": number, "series"?: string }`; distributi
 }
 ```
 
-`fishbone`, `mind_map`, and `organization` use `{ "label": string, "children"?: [] }` trees with unique labels. `venn` uses `[{ "sets": ["A", "B"], "value": 3, "label"?: string }]`.
+鱼骨图 `fishbone`、思维导图 `mind_map` 和组织架构图 `organization` 使用 `{ "label": string, "children"?: [] }` 树形结构，标签必须唯一。韦恩图 `venn` 使用 `[{ "sets": ["A", "B"], "value": 3, "label"?: string }]`。
 
 ### `visualize_map`
 
-Set `region` to `china` (default) or `overseas`.
+将 `region` 设置为 `china`（默认）或 `overseas`。
 
-China maps preserve the existing remote renderer. Use unambiguous Chinese place names such as `杭州西湖`; a path is an ordered array of place names.
+中国地图沿用现有的远程渲染器。请使用含义明确的中文地名，例如 `杭州西湖`；路径使用按顺序排列的地名数组。
 
 ```json
 { "type": "pin", "region": "china", "data": ["杭州西湖", "杭州灵隐寺"], "title": "Hangzhou" }
 ```
 
-Overseas maps are local SVG renders: no account, tile service, or API key is required. Overseas `pin` and `path` **must provide longitude and latitude**; place-name geocoding is intentionally unavailable.
+海外地图在本地渲染为 SVG，无需账号、地图瓦片服务或 API 密钥。海外地图的 `pin` 和 `path` **必须提供经纬度**，暂不提供地名地理编码功能。
 
 ```json
 {
@@ -158,7 +158,7 @@ Overseas maps are local SVG renders: no account, tile service, or API key is req
 }
 ```
 
-Overseas `district` uses an ISO 3166-1 alpha-3 `country`, `admin_level`, and values keyed by stable `code` or canonical `name`. `ADM0` is globally available. `ADM1` and `ADM2` require a country data pack; the compact bundle currently includes `JPN`.
+海外行政区地图 `district` 使用 ISO 3166-1 alpha-3 三字母国家代码 `country`、行政区划级别 `admin_level`，以及通过稳定的 `code` 或标准 `name` 标识行政区的数值数据。`ADM0` 支持全球范围；`ADM1` 和 `ADM2` 需要对应国家的数据包，当前精简版内置日本（`JPN`）数据。
 
 ```json
 {
@@ -172,53 +172,61 @@ Overseas `district` uses an ISO 3166-1 alpha-3 `country`, `admin_level`, and val
 }
 ```
 
-For Japan `ADM2`, use five-character municipality codes from MLIT N03 (for example, `"01101"` for 札幌市中央区 or `"26463"` for 伊根町) or the Japanese names in that dataset. Keep leading zeros. Replace legacy geoBoundaries names and `shapeID` values with the corresponding N03 code.
+日本 `ADM2` 使用日本国土交通省（MLIT）N03 数据集中的五位市区町村代码（例如札幌市中央区的 `"01101"`、伊根町的 `"26463"`），也可使用该数据集中的日文名称。请保留代码前导零，并将旧版 geoBoundaries 的名称和 `shapeID` 替换为对应的 N03 代码。
 
-Install additional country packs when developing from source:
+基于源码开发时，可安装其他国家的数据包：
 
 ```bash
 python scripts/fetch-overseas-data.py --country FRA --levels ADM1
 ```
 
-Regenerating Japan `ADM2` from the pinned GeoJSON requires `shapely==2.1.2` in the Python environment used for the script.
+若要使用固定版本的 GeoJSON 重新生成日本 `ADM2` 数据，需要在运行脚本的 Python 环境中安装 `shapely==2.1.2`。
 
 ### `plot_math`
 
-Math plots are local numeric SVG renders, not symbolic algebra. The expression parser permits bounded arithmetic and documented numeric functions only; it never executes JavaScript.
+数学绘图采用本地数值计算和 SVG 渲染，不提供符号代数运算。表达式解析器仅允许受限的算术运算和已定义的数值函数，绝不会执行 JavaScript。
+
+显函数绘图：
 
 ```json
 { "mode": "explicit", "expressions": ["sin(x) / x", "cos(x)"], "domain": { "x": [-20, 20] } }
 ```
 
+参数方程绘图：
+
 ```json
 { "mode": "parametric", "expressions": ["x=cos(t); y=sin(t)"], "domain": { "t": [0, "2*pi"] } }
 ```
+
+极坐标绘图：
 
 ```json
 { "mode": "polar", "expressions": ["r=1+2*cos(theta)"], "domain": { "theta": [0, "2*pi"] } }
 ```
 
+隐式方程绘图：
+
 ```json
 { "mode": "implicit", "expressions": ["x^2+y^2=25"], "domain": { "x": [-6, 6], "y": [-6, 6] } }
 ```
 
-Adaptive sampling, discontinuity splitting, equal numeric axis scale, and Marching Squares prevent common false joins at asymptotes. Expressions, AST size, samples, grids, time, and output size are capped.
+通过自适应采样、间断点分割、坐标轴等比例缩放和 Marching Squares（移动方格）算法，避免渐近线附近常见的错误连线。系统对表达式、抽象语法树（AST）规模、采样点数、网格、运行时间及输出大小均设置上限。
 
-## Environment
+## 环境变量
 
-| Variable | Purpose |
+| 变量 | 用途 |
 | --- | --- |
-| `VIS_REQUEST_SERVER` | Override the AntV-compatible remote renderer used for regular charts and China maps. |
-| `SERVICE_ID` | Optional existing identifier sent to the remote map service. Keep real values out of source control. |
-| `DISABLED_TOOLS` | Comma-separated public tools to hide, for example `visualize_map,plot_math`. |
-| `HOST`, `PORT`, `ENDPOINT` | Optional HTTP/SSE listen defaults. Command-line arguments take precedence. |
-| `MCP_BEARER_TOKEN` | Optional bearer token required by SSE and Streamable HTTP; never commit a real value. |
+| `VIS_REQUEST_SERVER` | 自定义常规图表和中国地图使用的 AntV 兼容远程渲染服务。 |
+| `SERVICE_ID` | 可选的现有服务标识符，发送至远程地图服务。请勿将真实值提交至版本控制系统。 |
+| `DISABLED_TOOLS` | 以逗号分隔的待隐藏工具，例如 `visualize_map,plot_math`。 |
+| `HOST`、`PORT`、`ENDPOINT` | 可选的 HTTP/SSE 默认监听配置，命令行参数优先。 |
+| `MCP_BEARER_TOKEN` | 可选的 SSE 和 Streamable HTTP 访问令牌；请勿提交真实令牌。 |
 
-## Migration from `generate_*`
+## 从 `generate_*` 迁移
 
-The old 27 `generate_*` tools are not exposed by default. Choose the corresponding family tool and pass the visualization kind through `type`: for example, `generate_line_chart` becomes `visualize_data` with `type: "line"`; `generate_sankey_chart` becomes `visualize_structure` with `type: "sankey"`; and map tools become `visualize_map`. Use the unified public data shapes above instead of historical renderer field names.
+旧版的 27 个 `generate_*` 工具默认不再对外暴露。请选择对应类别的工具，通过 `type` 指定可视化类型。例如，`generate_line_chart` 迁移至 `visualize_data` 并指定 `type: "line"`；`generate_sankey_chart` 迁移至 `visualize_structure` 并指定 `type: "sankey"`；地图工具统一迁移至 `visualize_map`。请使用上文所述的统一对外数据结构，而非旧版渲染器的字段名称。
 
-## Verification
+## 测试与验证
 
 ```bash
 npm run build
@@ -227,19 +235,19 @@ npx biome ci .
 npm pack --dry-run --ignore-scripts
 ```
 
-The automated suite covers the four-tool list, all 27 dynamic routes, adapters, transports, maps, expression safety, and math discontinuities. CI regenerates 13 local SVG samples and checks visible source attribution on both Japanese maps. The [image smoke report](reports/local-image-smoke/) includes those local samples and 27 PNGs from earlier runs against the remote renderer. The complete before/after tool definitions and methodology are retained in [`reports/token-comparison.md`](reports/token-comparison.md).
+自动化测试覆盖 4 个工具的列表定义、全部 27 条动态路由、适配器、传输协议、地图、表达式安全性和数学函数间断点。CI 会重新生成 13 个本地 SVG 样例，并检查两种日本地图是否展示数据来源署名。[图像冒烟测试报告](reports/local-image-smoke/) 包含上述本地样例，以及此前通过远程渲染器生成的 27 张 PNG 图像。完整的重构前后工具定义及测量方法见 [Token 对比报告](reports/token-comparison.md)。
 
-## Known limits
+## 已知限制
 
-- Regular charts and China maps use an AntV-compatible rendering endpoint; overseas maps and math plots do not.
-- China POI names are resolver-dependent. Overseas pins and paths require explicit coordinates.
-- Overseas `ADM1`/`ADM2` coverage is limited to installed country packs (only Japan is bundled).
-- Math plotting is intentionally two-dimensional and numeric: it does not implement CAS features, 3D surfaces, differential-equation solving, or vector fields.
+- 常规图表和中国地图依赖 AntV 兼容的远程渲染服务，海外地图和数学绘图不依赖该服务。
+- 中国地图的兴趣点（POI）名称解析取决于地名解析服务；海外地图的标记和路径需要明确提供经纬度。
+- 海外 `ADM1` / `ADM2` 的覆盖范围取决于已安装的国家数据包，目前仅内置日本数据。
+- 数学绘图仅支持二维数值绘图，不提供计算机代数系统（CAS）、三维曲面、微分方程求解或向量场功能。
 
-## Attribution and license
+## 署名与许可证
 
-This repository is a refactor of [antvis/mcp-server-chart](https://github.com/antvis/mcp-server-chart); its MIT license and AntV copyright notice are retained in [LICENSE](LICENSE).
+本仓库基于 [antvis/mcp-server-chart](https://github.com/antvis/mcp-server-chart) 重构，原项目的 MIT 许可证及 AntV 版权声明均保留于 [LICENSE](LICENSE)。
 
-Overseas `ADM0` and city data come from Natural Earth (Public Domain). Japan `ADM1` uses geoBoundaries gbOpen data from OpenStreetMap under ODbL 1.0. Japan `ADM2` uses the Japanese Ministry of Land, Infrastructure, Transport and Tourism's 2026 N03 administrative zones under CC BY 4.0. See [data licenses and attribution](src/data/overseas/DATA-LICENSES.md) and [the manifest](src/data/overseas/manifest.json).
+海外 `ADM0` 和城市数据来自 Natural Earth（公有领域）。日本 `ADM1` 使用 geoBoundaries gbOpen 提供的 OpenStreetMap 数据，遵循 ODbL 1.0 许可证。日本 `ADM2` 使用日本国土交通省 2026 年 N03 行政区域数据，遵循 CC BY 4.0 许可证。详见[数据许可证与署名](src/data/overseas/DATA-LICENSES.md)及[数据清单](src/data/overseas/manifest.json)。
 
-For redistribution, use the current Japan `ADM2` data, as older commits and pull requests contain the previous dataset with conflicting upstream license metadata.
+重新分发时，请使用当前版本的日本 `ADM2` 数据；旧提交和拉取请求中包含先前使用的数据集，其上游许可证元数据存在冲突。
