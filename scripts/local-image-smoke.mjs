@@ -466,6 +466,14 @@ function visualChecks(buffer, testCase) {
       throw new Error("dateline route appears to cross the map in one segment");
     checks.push("dateline route is segmented");
   }
+  if (
+    testCase.name === "visualize-map-overseas-jpn-adm1" ||
+    testCase.name === "visualize-map-overseas-jpn-adm2"
+  ) {
+    if (!text.includes("© OpenStreetMap contributors") || !text.includes("openstreetmap.org/copyright"))
+      throw new Error("Japanese boundary SVG is missing source attribution");
+    checks.push("OpenStreetMap attribution visible in SVG");
+  }
   if (testCase.name === "plot-math-parametric-circle")
     checks.push(
       "parametric circle SVG generated with equal numeric plot scale",
@@ -570,7 +578,9 @@ async function main() {
             `${item.tool}|${item.type ?? item.mode}|${item.region ?? ""}`,
           ),
       )
-    : [];
+    : rebuildLocalOnly
+      ? previousResults.filter((item) => item.remote)
+      : [];
   const retryResults = [];
   try {
     await client.connect(transport);

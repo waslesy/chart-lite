@@ -27,6 +27,13 @@ jobs:
       - run: npm test -- --run
       - run: npx biome ci .
       - run: npm pack --dry-run --ignore-scripts
+      - name: Regenerate and check local image samples
+        run: LOCAL_IMAGE_SMOKE_REBUILD_LOCAL=1 node scripts/local-image-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: local-image-smoke
+          path: reports/local-image-smoke/
+          retention-days: 7
 
   secret-scan:
     runs-on: ubuntu-latest
